@@ -17,7 +17,7 @@ documents the rebuild; US4 covers deleted elements over time.
 
 - **[P]**: can run in parallel (different files, no dependency on an unfinished task)
 - **[Story]**: US1–US4 from spec.md
-- Paths are repository-relative. `.../` abbreviates `src/main/scala/com/thinkmorestupidless/ankka/flow/`
+- Paths are repository-relative. `.../` abbreviates `src/main/scala/ankka/flow/`
   (or `src/test/scala/...`) under the module named.
 
 ## Path Conventions

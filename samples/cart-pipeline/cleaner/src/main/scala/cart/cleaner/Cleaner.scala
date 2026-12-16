@@ -3,7 +3,7 @@ package cart.cleaner
 // docs:start cleaner
 import com.github.plokhotnyuk.jsoniter_scala.core.{JsonValueCodec, readFromArray}
 import com.github.plokhotnyuk.jsoniter_scala.macros.JsonCodecMaker
-import com.thinkmorestupidless.ankka.flow.pekko.*
+import ankka.flow.pekko.*
 
 import scala.util.Try
 

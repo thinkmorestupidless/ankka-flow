@@ -74,7 +74,7 @@ Needs a kubeconfig. Refuses (exit 1) when Kubernetes cannot be reached or the pi
 does not exist. Otherwise reads it, then refuses when a named streamlet does not
 exist or has no inlets, when any target's `replicas` is not 0 (`cannot reset offsets while streamlets are running: [router] is not scaled to 0 …`), or when a target still has pods (`router still
 has 2 pod(s)`). Otherwise patches the annotation
-`flow.ankka.thinkmorestupidless.com/reset-offsets` with `{"id":"<uuid>","streamlets":[…]}` and
+`flow.ankka.cloud/reset-offsets` with `{"id":"<uuid>","streamlets":[…]}` and
 prints the id. The operator carries it out (FR-023). With no `--streamlet`, every streamlet with an
 inlet is a target.
 

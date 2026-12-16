@@ -4,7 +4,7 @@ Guidance for Claude Code (claude.ai/code) working in this repository.
 
 ## What this is
 
-`ankka-flow` runs streaming pipelines beside [ankka](https://github.com/thinkmorestupidless/ankka).
+`ankka-flow` runs streaming pipelines beside [ankka](https://github.com/ankka-cloud/ankka).
 A pipeline is a set of **streamlets** with typed inlets and outlets, wired by a **blueprint** over Kafka
 topics. A streamlet is written against one **engine**'s own API and run by that engine: **Pekko
 Streams** (Scala, `sdks/pekko-streams`) for a stage that needs neither windows nor state, **Apache
@@ -103,7 +103,7 @@ As ankka's, so the two cost the same to reason about:
 | No built-ins, no templates | Every streamlet is the author's code in the author's image. A streamlet starts from `samples/cart-pipeline`, not from a generated project. |
 | One `flow`, two drivers | `cli/test` is one suite; `-Dflow.cli.binary=<path>` runs every case through that executable instead of in process. No case is skipped or conditional on the driver. The release runs it against each platform's binary and byte-compares the smoke outputs with the JVM build. |
 | The native image's metadata is generated, then pruned | `cli/src/main/resources/META-INF/native-image/…/reachability-metadata.json` comes from the tracing agent (`-Dflow.cli.agent=on`, GraalVM as the JVM) and is cut down to what `flow` uses; its README says how. Regenerate on a fabric8 or Jackson upgrade, a new command, or a binary failing on a class or resource it cannot find. |
-| The tap is shared | `thinkmorestupidless/homebrew-tap` holds ankka's formula and ours. The `homebrew` job clones it, writes `Formula/ankka-flow.rb` and pushes an ordinary commit; never a subtree split or a force push, which would erase the other. A pre-release tag (with a hyphen) publishes the release page and the binaries only, and touches no formula, so the tap always installs a release. |
+| The tap is shared | `ankka-cloud/homebrew-tap` holds ankka's formula and ours. The `homebrew` job clones it, writes `Formula/ankka-flow.rb` and pushes an ordinary commit; never a subtree split or a force push, which would erase the other. A pre-release tag (with a hyphen) publishes the release page and the binaries only, and touches no formula, so the tap always installs a release. |
 | No logback in the CLI | `flow` logs nothing: `slf4j-nop`, so no classpath logging configuration has to survive the native image. fabric8 runs over `kubernetes-httpclient-jdk` there, with the Vert.x client excluded (Netty cannot be built as it comes). |
 | `flow mcp` touches one cluster | The MCP server's cluster tools act only on the context and namespace `flow.toml` names in the directory it starts in, never the kubeconfig's current context; without the file every cluster tool refuses. Stdout carries only the protocol; anything for a person goes to stderr. The docs it serves are the pages built into that `flow` (`ankka-flow/docs/`), and apply and reset carry the destructive hint. |
 | Not in this build | pekko-http, pekko-grpc, Avro, spray-json, ScalaTest. If a change needs one, it is a design change: update `research.md` first. |
@@ -116,7 +116,7 @@ dependency named in `tools/docs/pyproject.toml`, pinned by its `uv.lock`; the se
 by a release's `docs` job, never from `main`), `llms.txt`, `llms-full.txt`, Markdown per page,
 `docs-index.json`, and four Agent Skills curated in `tools/docs/skill/<name>/SKILL.md` and rendered
 into `marketplace/plugins/ankka-flow/skills/` (committed; `docs check` fails when stale; a tag
-publishes the plugin to `thinkmorestupidless/ankka-marketplace`). The rules are ankka's, on
+publishes the plugin to `ankka-cloud/ankka-marketplace`). The rules are ankka's, on
 `docs/contributing/documentation.md` here and in full at docs.ankka.cloud/contributing/documentation/.
 The ones that bite:
 
@@ -160,7 +160,7 @@ classpath (`crd/src/main/resources/ankka-flow/crd/ankkaflow.yaml`,
 `operator/src/main/resources/ankka-flow/install/operator.yaml`) are symlinks **into** them. Kustomize's
 load restrictor forbids the reverse direction.
 
-Domain for labels, annotations and the CRD group: `flow.ankka.thinkmorestupidless.com`.
+Domain for labels, annotations and the CRD group: `flow.ankka.cloud`.
 
 ## Environment variables
 

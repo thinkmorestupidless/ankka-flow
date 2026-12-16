@@ -9,7 +9,7 @@
 **Input**: User description: "A native flow binary, released and brewable: the flow CLI ships as
 one executable with no JVM to install, for macOS (Apple silicon and Intel) and Linux (x64 and
 arm64), attached to every tagged release of ankka-flow with a checksum, and installable with brew
-install thinkmorestupidless/tap/ankka-flow from the same Homebrew tap ankka's CLI ships through.
+install ankka-cloud/tap/ankka-flow from the same Homebrew tap ankka's CLI ships through.
 The native binary does exactly what the JVM-built flow does — verify, generate, reset, version,
 every flag — proven by the CLI's own suite run against the binary rather than by trust, and by a
 smoke script that asks the binary for each thing a native image can silently lose (classpath
@@ -30,7 +30,7 @@ the repository, have a JVM and sbt, and build it. The install page says so in it
 and every guide's first command is that build.
 
 ankka solved the same problem for its own CLI: a release attaches one executable per platform,
-with a checksum, and a Homebrew formula in `thinkmorestupidless/homebrew-tap` installs it with one
+with a checksum, and a Homebrew formula in `ankka-cloud/homebrew-tap` installs it with one
 command. This feature gives `flow` the same, through the same tap, so that a person who has ankka
 installed gets ankka-flow the same way.
 
@@ -201,7 +201,7 @@ docs build is clean; `just cli` works.
 - **FR-011**: A platform's leg MUST be re-runnable, replacing its archive and checksum rather than
   adding a second.
 - **FR-012**: The release MUST update the formula `ankka-flow` in the tap
-  `thinkmorestupidless/homebrew-tap` with the version and the four checksums, only after every
+  `ankka-cloud/homebrew-tap` with the version and the four checksums, only after every
   platform's archive is attached, and MUST NOT touch any other formula in the tap.
 - **FR-013**: The formula MUST install the executable as `flow`, and MUST coexist with ankka's
   formula, which installs `ankka`.
@@ -251,7 +251,7 @@ docs build is clean; `just cli` works.
 
 ## Assumptions
 
-- **The tap is ankka's.** `thinkmorestupidless/homebrew-tap` already carries `ankka`; this feature
+- **The tap is ankka's.** `ankka-cloud/homebrew-tap` already carries `ankka`; this feature
   adds `ankka-flow` beside it and needs write access to the tap of its own. **Found in planning**:
   ankka's release publishes its formula by force-pushing its `homebrew/` directory over the tap's
   whole `main`, which would erase a second formula. ankka's job is changed to commit and push its

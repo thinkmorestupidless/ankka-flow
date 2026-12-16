@@ -8,8 +8,8 @@ related: [build/pekko-streams-streamlet.md, reference/descriptor.md, reference/s
 
 # Pekko Streams SDK
 
-`com.thinkmorestupidless::ankka-flow-pekko-streams`, package
-`com.thinkmorestupidless.ankka.flow.pekko`, for Scala 3.3 or later on Java 21.
+`cloud.ankka::ankka-flow-pekko-streams`, package
+`ankka.flow.pekko`, for Scala 3.3 or later on Java 21.
 
 ## PekkoStreamlet
 

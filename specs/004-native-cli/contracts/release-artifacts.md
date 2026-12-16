@@ -20,7 +20,7 @@ generated notes); a leg run again uploads with `--clobber`.
 ## Through the tap
 
 ```bash
-brew install thinkmorestupidless/tap/ankka-flow
+brew install ankka-cloud/tap/ankka-flow
 flow version
 ```
 
@@ -28,7 +28,7 @@ flow version
 flow <version>, protocol <protocol>
 ```
 
-The formula is `Formula/ankka-flow.rb` in `thinkmorestupidless/homebrew-tap`, beside `ankka.rb`.
+The formula is `Formula/ankka-flow.rb` in `ankka-cloud/homebrew-tap`, beside `ankka.rb`.
 Its canonical source is `homebrew/Formula/ankka-flow.rb` here, with `0.0.0` in each `url` (no
 `version` line: Homebrew reads the version from the url, and `brew audit --strict` refuses a line
 that repeats it) and a zeroed `sha256` per platform, each marked by a trailing `# <platform>`
@@ -51,7 +51,7 @@ A failed leg fails `homebrew` and nothing else. A leg's failure message names it
 
 | Secret | Used by | Scope |
 |---|---|---|
-| `HOMEBREW_TAP_TOKEN` | `homebrew` | contents: write on `thinkmorestupidless/homebrew-tap` |
+| `HOMEBREW_TAP_TOKEN` | `homebrew` | contents: write on `ankka-cloud/homebrew-tap` |
 
 The workflow's own token uploads the assets and creates the release page.
 

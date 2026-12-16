@@ -14,7 +14,7 @@ the scenarios are in `features/pipelines/*.feature` and three in `features/cli/`
 - **[Story]**: US1 (Pekko Streams), US2 (Flink), US3 (one blueprint, several engines), US4 (ankka
   topics), US5 (which to choose), US6 (version one removed)
 
-`PKG` = `com/thinkmorestupidless/ankka/flow`. `DESC` = `descriptor/src/main/scala/PKG/descriptor`,
+`PKG` = `ankka/flow`. `DESC` = `descriptor/src/main/scala/PKG/descriptor`,
 `DESCT` its `src/test` twin. `PEKKO` = `sdks/pekko-streams/src/main/scala/PKG/pekko`, `PEKKOT` its
 test twin. `FLINK` = `sdks/flink/src/main/java/PKG/flink`, `FLINKT` its test twin. `KIT` =
 `sdks/flink-testkit/src/main/java/PKG/flink/testkit`. `BP`, `CRD`, `OP`, `CLI` = the main Scala

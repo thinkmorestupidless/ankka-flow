@@ -9,8 +9,8 @@ and parameters as fields built with the base class's factories, and implements o
 writes the results to its outlets. The platform runs it as a Flink job, keeps its state in
 checkpoints, and connects every port to its Kafka topic from the settings it is deployed with.
 
-The SDK is `com.thinkmorestupidless:ankka-flow-flink` on Maven Central, with the test harness in
-`com.thinkmorestupidless:ankka-flow-flink-testkit`. Both are plain Java libraries for Java 17 or
+The SDK is `cloud.ankka:ankka-flow-flink` at `https://maven.ankka.cloud`, with the test harness in
+`cloud.ankka:ankka-flow-flink-testkit`. Both are plain Java libraries for Java 17 or
 later, written against Flink 2.2. Flink's own modules are provided by the Flink image the job runs
 in, so a build declares them `provided`.
 
@@ -19,24 +19,33 @@ in, so a build declares them `provided`.
 Any Java build that can produce a jar. With sbt:
 
 ```scala
+resolvers += "ankka" at "https://maven.ankka.cloud"
+
 libraryDependencies ++= Seq(
-  "com.thinkmorestupidless" % "ankka-flow-flink"         % "<version>",
-  "com.thinkmorestupidless" % "ankka-flow-flink-testkit" % "<version>" % Test,
-  "org.apache.flink"        % "flink-streaming-java"     % "2.2.1"     % Provided
+  "cloud.ankka" % "ankka-flow-flink" % "<version>",
+  "cloud.ankka" % "ankka-flow-flink-testkit" % "<version>" % Test,
+  "org.apache.flink" % "flink-streaming-java" % "2.2.1" % Provided
 )
 ```
 
 With Maven:
 
 ```xml
+<repositories>
+  <repository>
+    <id>ankka</id>
+    <url>https://maven.ankka.cloud</url>
+  </repository>
+</repositories>
+
 <dependencies>
   <dependency>
-    <groupId>com.thinkmorestupidless</groupId>
+    <groupId>cloud.ankka</groupId>
     <artifactId>ankka-flow-flink</artifactId>
     <version><!-- the release of flow you use --></version>
   </dependency>
   <dependency>
-    <groupId>com.thinkmorestupidless</groupId>
+    <groupId>cloud.ankka</groupId>
     <artifactId>ankka-flow-flink-testkit</artifactId>
     <version><!-- the release of flow you use --></version>
     <scope>test</scope>
@@ -53,20 +62,20 @@ With Maven:
 ## Declare the streamlet
 
 This is the counter from
-[`samples/cart-pipeline/counter`](https://github.com/thinkmorestupidless/ankka-flow/blob/main/samples/cart-pipeline/counter):
+[`samples/cart-pipeline/counter`](https://github.com/ankka-cloud/ankka-flow/blob/main/samples/cart-pipeline/counter):
 one inlet of clean cart events, one outlet of counts, and one parameter, the window's length. It
 counts each cart's events in tumbling windows of the time each event carries.
 
 ```java
-import com.thinkmorestupidless.ankka.flow.flink.Codec;
-import com.thinkmorestupidless.ankka.flow.flink.Contract;
-import com.thinkmorestupidless.ankka.flow.flink.FlinkContext;
-import com.thinkmorestupidless.ankka.flow.flink.FlinkStreamlet;
-import com.thinkmorestupidless.ankka.flow.flink.FlinkStreamlets;
-import com.thinkmorestupidless.ankka.flow.flink.Inlet;
-import com.thinkmorestupidless.ankka.flow.flink.Outlet;
-import com.thinkmorestupidless.ankka.flow.flink.Parameter;
-import com.thinkmorestupidless.ankka.flow.flink.Record;
+import ankka.flow.flink.Codec;
+import ankka.flow.flink.Contract;
+import ankka.flow.flink.FlinkContext;
+import ankka.flow.flink.FlinkStreamlet;
+import ankka.flow.flink.FlinkStreamlets;
+import ankka.flow.flink.Inlet;
+import ankka.flow.flink.Outlet;
+import ankka.flow.flink.Parameter;
+import ankka.flow.flink.Record;
 import java.time.Duration;
 import org.apache.flink.api.common.eventtime.WatermarkStrategy;
 import org.apache.flink.api.common.functions.AggregateFunction;
@@ -186,8 +195,8 @@ condition `StateUnreadable`. The state store is left as it was: deploy the previ
 each outlet wrote once the inputs are read and every window has closed.
 
 ```java
-import com.thinkmorestupidless.ankka.flow.flink.Record;
-import com.thinkmorestupidless.ankka.flow.flink.testkit.FlinkHarness;
+import ankka.flow.flink.Record;
+import ankka.flow.flink.testkit.FlinkHarness;
 import java.util.Comparator;
 import java.util.List;
 import org.junit.jupiter.api.Test;

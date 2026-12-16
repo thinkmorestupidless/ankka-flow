@@ -23,7 +23,7 @@ and `protocolVersion`. The sample has `JavaAppPackaging`, `DockerPlugin`, the re
 sbt sdk/test                                   # fixtures, harness, server, Descriptor main
 sbt 'sidecar/testOnly *ConformanceSuite'       # in-process: the Scala SDK's reference streamlet
 sbt sdkConformance                             # alias of the line above (FR-009's one command)
-sbt 'sdk/runMain com.thinkmorestupidless.ankka.flow.sdk.conformance.ConformanceMain 9010'   # serve the reference for -Dflow.conformance.target
+sbt 'sdk/runMain ankka.flow.sdk.conformance.ConformanceMain 9010'   # serve the reference for -Dflow.conformance.target
 sbt cartRouterScala/test cartRouterScala/descriptorCheck
 sbt cartRouterScala/descriptor                 # rewrite samples/cart-router-scala/flow/descriptor.json
 sbt cartRouterScala/run                        # the router on 127.0.0.1:9010, for the laptop loop
@@ -61,14 +61,14 @@ A pre-release tag runs none of `images`, `sdk-scala`, `sdk-python`, `marketplace
 | `SONATYPE_USERNAME` | `sdk-scala` | the Central Portal user token's username |
 | `SONATYPE_PASSWORD` | `sdk-scala` | the token's password |
 
-The namespace `com.thinkmorestupidless` is already claimed on the portal by ankka's releases.
+The namespace `cloud.ankka` is already claimed on the portal by ankka's releases.
 
 ## Published artifacts
 
-`com.thinkmorestupidless:ankka-flow-sdk_3:<version>` with a POM dependency on
-`com.thinkmorestupidless:ankka-flow-protocol_3:<version>`, both with sources and javadoc jars,
+`cloud.ankka:ankka-flow-sdk_3:<version>` with a POM dependency on
+`cloud.ankka:ankka-flow-protocol_3:<version>`, both with sources and javadoc jars,
 signed. A reader's build:
 
 ```scala
-libraryDependencies += "com.thinkmorestupidless" %% "ankka-flow-sdk" % "<version>"
+libraryDependencies += "cloud.ankka" %% "ankka-flow-sdk" % "<version>"
 ```

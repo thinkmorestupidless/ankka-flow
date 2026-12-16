@@ -10,7 +10,7 @@ never creates, alters or deletes one, and it reaches the broker the way any syst
 installation does: as a **registered machine** that the project has granted each topic to.
 
 This page builds the sample in
-[`samples/cart-pipeline/ankka`](https://github.com/thinkmorestupidless/ankka-flow/blob/main/samples/cart-pipeline/ankka):
+[`samples/cart-pipeline/ankka`](https://github.com/ankka-cloud/ankka-flow/blob/main/samples/cart-pipeline/ankka):
 the cleaner, between two topics of the project `checkout`.
 
 ```text
@@ -90,7 +90,7 @@ metadata:
   name: kafka-cluster-ankka
   namespace: ankka-flow
   labels:
-    flow.ankka.thinkmorestupidless.com/kafka-cluster: ankka
+    flow.ankka.cloud/kafka-cluster: ankka
 stringData:
   bootstrap.servers: broker.<base domain>:9094
   machine: affiliates/network

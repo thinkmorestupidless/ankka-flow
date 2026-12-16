@@ -6,12 +6,12 @@ description: Write, test and package an ankka-flow streamlet on Pekko Streams in
 # Writing a Pekko Streams streamlet
 
 A Pekko Streams streamlet is a Scala `object` extending
-`com.thinkmorestupidless.ankka.flow.pekko.PekkoStreamlet(name, description)`. It declares its ports
+`ankka.flow.pekko.PekkoStreamlet(name, description)`. It declares its ports
 and parameters as `val`s built with the base class's factories and implements
 `logic(ctx: Context): Logic`, giving each inlet a stage written with Pekko Streams' own operators.
 The SDK reads each inlet's topic, runs the stage, writes the emits to the outlets, and commits each
 record's offset once everything made from it is written. The artifact is
-`"com.thinkmorestupidless" %% "ankka-flow-pekko-streams"`, for Scala 3.3 or later on Java 21, with
+`"cloud.ankka" %% "ankka-flow-pekko-streams"` from `https://maven.ankka.cloud`, for Scala 3.3 or later on Java 21, with
 Pekko 1.7.
 
 ## Rules

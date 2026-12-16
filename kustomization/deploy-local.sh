@@ -32,7 +32,7 @@ kubectl apply --server-side -f operator/src/test/resources/flink-operator.yaml
 kubectl -n flink-operator rollout status deployment/flink-kubernetes-operator --timeout=300s
 
 kubectl apply --server-side -f kustomization/components/crd/ankkaflow.yaml
-kubectl wait --for=condition=Established crd/ankkaflows.flow.ankka.thinkmorestupidless.com --timeout=60s
+kubectl wait --for=condition=Established crd/ankkaflows.flow.ankka.cloud --timeout=60s
 kubectl kustomize kustomization/overlays/local | kubectl apply --server-side --force-conflicts -f -
 kubectl -n ankka-flow rollout restart deployment/ankka-flow-operator
 kubectl -n ankka-flow rollout status deployment/ankka-flow-operator --timeout=180s

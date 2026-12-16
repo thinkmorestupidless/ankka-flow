@@ -108,7 +108,7 @@ metadata:
   name: kafka-cluster-shop
   namespace: ankka-flow
   labels:
-    flow.ankka.thinkmorestupidless.com/kafka-cluster: shop
+    flow.ankka.cloud/kafka-cluster: shop
 stringData:
   bootstrap.servers: kafka.kafka.svc:9092
   connection-config: |
@@ -125,7 +125,7 @@ metadata:
   name: kafka-cluster-ankka
   namespace: ankka-flow
   labels:
-    flow.ankka.thinkmorestupidless.com/kafka-cluster: ankka
+    flow.ankka.cloud/kafka-cluster: ankka
 stringData:
   bootstrap.servers: broker.<base domain>:9094
   machine: affiliates/network

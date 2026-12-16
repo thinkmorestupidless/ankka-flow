@@ -15,7 +15,7 @@ outlets and parameters as `val`s built with the base class's factories, and impl
 what it emits to the outlets, and commits each record's offset once everything made from it is
 written.
 
-The SDK is `com.thinkmorestupidless::ankka-flow-pekko-streams` on Maven Central, built for Scala 3.3
+The SDK is `cloud.ankka::ankka-flow-pekko-streams` at `https://maven.ankka.cloud`, built for Scala 3.3
 and later on Java 21, with Pekko 1.7 and Pekko Connectors Kafka.
 
 ## Start a project
@@ -23,7 +23,9 @@ and later on Java 21, with Pekko 1.7 and Pekko Connectors Kafka.
 Any sbt project on Scala 3.3 or later:
 
 ```scala
-libraryDependencies += "com.thinkmorestupidless" %% "ankka-flow-pekko-streams" % "<version>"
+resolvers += "ankka" at "https://maven.ankka.cloud"
+
+libraryDependencies += "cloud.ankka" %% "ankka-flow-pekko-streams" % "<version>"
 ```
 
 The sample uses [jsoniter-scala](https://github.com/plokhotnyuk/jsoniter-scala) for its JSON codecs;
@@ -33,14 +35,14 @@ enable `JavaAppPackaging` and `DockerPlugin`.
 ## Declare the streamlet
 
 This is the cleaner from
-[`samples/cart-pipeline/cleaner`](https://github.com/thinkmorestupidless/ankka-flow/blob/main/samples/cart-pipeline/cleaner):
+[`samples/cart-pipeline/cleaner`](https://github.com/ankka-cloud/ankka-flow/blob/main/samples/cart-pipeline/cleaner):
 one inlet of cart events, one outlet of clean ones, and one parameter, the largest total it keeps.
 
 <!-- include: samples/cart-pipeline/cleaner/src/main/scala/cart/cleaner/Cleaner.scala#cleaner -->
 ```scala
 import com.github.plokhotnyuk.jsoniter_scala.core.{JsonValueCodec, readFromArray}
 import com.github.plokhotnyuk.jsoniter_scala.macros.JsonCodecMaker
-import com.thinkmorestupidless.ankka.flow.pekko.*
+import ankka.flow.pekko.*
 
 import scala.util.Try
 
@@ -104,7 +106,7 @@ object Cleaner
 
 <!-- include: samples/cart-pipeline/cleaner/src/main/scala/cart/cleaner/Main.scala#main -->
 ```scala
-import com.thinkmorestupidless.ankka.flow.pekko.PekkoStreamlets
+import ankka.flow.pekko.PekkoStreamlets
 
 object Main:
   def main(args: Array[String]): Unit = PekkoStreamlets.run(Cleaner, args)
@@ -122,7 +124,7 @@ wrote and which positions would be committed.
 
 <!-- include: samples/cart-pipeline/cleaner/src/test/scala/cart/cleaner/CleanerSuite.scala#test -->
 ```scala
-import com.thinkmorestupidless.ankka.flow.pekko.{PekkoHarness, Record}
+import ankka.flow.pekko.{PekkoHarness, Record}
 
 class CleanerSuite extends munit.FunSuite:
 

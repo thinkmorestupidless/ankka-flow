@@ -18,10 +18,10 @@ kind: ClusterRole
 metadata:
   name: ankka-flow-operator
 rules:
-  - apiGroups: [flow.ankka.thinkmorestupidless.com]
+  - apiGroups: [flow.ankka.cloud]
     resources: [ankkaflows]
     verbs: [get, list, watch, patch, update]
-  - apiGroups: [flow.ankka.thinkmorestupidless.com]
+  - apiGroups: [flow.ankka.cloud]
     resources: [ankkaflows/status]
     verbs: [get, update, patch]
   - apiGroups: [apps]

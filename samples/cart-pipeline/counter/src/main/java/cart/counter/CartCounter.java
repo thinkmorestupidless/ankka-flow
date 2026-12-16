@@ -1,15 +1,15 @@
 package cart.counter;
 
 // docs:start counter
-import com.thinkmorestupidless.ankka.flow.flink.Codec;
-import com.thinkmorestupidless.ankka.flow.flink.Contract;
-import com.thinkmorestupidless.ankka.flow.flink.FlinkContext;
-import com.thinkmorestupidless.ankka.flow.flink.FlinkStreamlet;
-import com.thinkmorestupidless.ankka.flow.flink.FlinkStreamlets;
-import com.thinkmorestupidless.ankka.flow.flink.Inlet;
-import com.thinkmorestupidless.ankka.flow.flink.Outlet;
-import com.thinkmorestupidless.ankka.flow.flink.Parameter;
-import com.thinkmorestupidless.ankka.flow.flink.Record;
+import ankka.flow.flink.Codec;
+import ankka.flow.flink.Contract;
+import ankka.flow.flink.FlinkContext;
+import ankka.flow.flink.FlinkStreamlet;
+import ankka.flow.flink.FlinkStreamlets;
+import ankka.flow.flink.Inlet;
+import ankka.flow.flink.Outlet;
+import ankka.flow.flink.Parameter;
+import ankka.flow.flink.Record;
 import java.time.Duration;
 import org.apache.flink.api.common.eventtime.WatermarkStrategy;
 import org.apache.flink.api.common.functions.AggregateFunction;

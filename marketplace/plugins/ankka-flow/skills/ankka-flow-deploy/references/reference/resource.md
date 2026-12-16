@@ -3,20 +3,20 @@
 > Every field of the AnkkaFlow custom resource and its status, the Kafka cluster Secret, what the operator renders per streamlet, the events it records and the reset annotations.
 
 Source: https://flow.ankka.cloud/reference/resource/
-Group `flow.ankka.thinkmorestupidless.com`, version `v1alpha1`, kind `AnkkaFlow`, plural `ankkaflows`,
+Group `flow.ankka.cloud`, version `v1alpha1`, kind `AnkkaFlow`, plural `ankkaflows`,
 short name `aflow`, namespaced. `flow generate` writes it, you apply it, and the
 [operator](operator.md) runs it. It says everything that will run except the Kafka cluster settings
 and the state store, which only the cluster knows.
 
 ```yaml
-apiVersion: flow.ankka.thinkmorestupidless.com/v1alpha1
+apiVersion: flow.ankka.cloud/v1alpha1
 kind: AnkkaFlow
 metadata:
   name: carts
   namespace: shop
   labels:
     app.kubernetes.io/managed-by: ankka-flow
-    flow.ankka.thinkmorestupidless.com/pipeline: carts
+    flow.ankka.cloud/pipeline: carts
 spec:
   pipeline: carts
   version: "0.6.0"
@@ -166,7 +166,7 @@ Every condition but `Ready` is removed once it no longer holds.
 A Kafka cluster is a Secret named `kafka-cluster-<name>` in the operator's clusters namespace
 (`ankka-flow` unless the operator's `FLOW_KAFKA_CLUSTERS_NAMESPACE` says otherwise). The operator reads
 every Secret there whose name starts with `kafka-cluster-`; the label
-`flow.ankka.thinkmorestupidless.com/kafka-cluster: <name>` is a convention for finding them.
+`flow.ankka.cloud/kafka-cluster: <name>` is a convention for finding them.
 
 ```yaml
 # A named Kafka cluster the operator resolves topics against: a topic with `cluster = shop` uses
@@ -177,7 +177,7 @@ metadata:
   name: kafka-cluster-shop
   namespace: ankka-flow
   labels:
-    flow.ankka.thinkmorestupidless.com/kafka-cluster: shop
+    flow.ankka.cloud/kafka-cluster: shop
 stringData:
   bootstrap.servers: kafka.kafka.svc:9092
   connection-config: |
@@ -256,22 +256,22 @@ Once per streamlet, owned by the `AnkkaFlow`, so deleting the resource deletes t
   availability, and an exponential-delay restart strategy. Its pods run as the operator's
   `FLOW_FLINK_SERVICE_ACCOUNT`, with the Secret mounted read-only at `/etc/flow/config`.
 
-The pod template carries `flow.ankka.thinkmorestupidless.com/config-hash`, a SHA-256 of the
+The pod template carries `flow.ankka.cloud/config-hash`, a SHA-256 of the
 streamlet's settings. Changing a streamlet's image, descriptor or resolved configuration changes that
 streamlet's pods and rolls it and nothing else; a Flink streamlet restores its state from the last
 checkpoint when it does. Every object carries `app.kubernetes.io/managed-by: ankka-flow` and
-`flow.ankka.thinkmorestupidless.com/pipeline`; per-streamlet objects also carry
-`flow.ankka.thinkmorestupidless.com/streamlet` and `app.kubernetes.io/name: <pipeline>-<streamlet>`.
+`flow.ankka.cloud/pipeline`; per-streamlet objects also carry
+`flow.ankka.cloud/streamlet` and `app.kubernetes.io/name: <pipeline>-<streamlet>`.
 
 A streamlet removed from the spec loses its Deployment or FlinkDeployment and its Secret. With
 `onDelete.managedTopics: Delete` the operator adds the finalizer
-`flow.ankka.thinkmorestupidless.com/managed-topics` and deletes the managed topics when the resource is
+`flow.ankka.cloud/managed-topics` and deletes the managed topics when the resource is
 deleted.
 
 ## Events
 
 The operator records `events.k8s.io/v1` Events regarding the `AnkkaFlow`, with reporting controller
-`flow.ankka.thinkmorestupidless.com/operator`. A given reason and note are recorded once, however often a
+`flow.ankka.cloud/operator`. A given reason and note are recorded once, however often a
 reconcile repeats them.
 
 ```bash
@@ -299,9 +299,9 @@ kubectl -n shop get events --field-selector involvedObject.kind=AnkkaFlow
 
 | annotation | written by | value |
 |---|---|---|
-| `flow.ankka.thinkmorestupidless.com/reset-offsets` | `flow reset` | `{"id":"<uuid>","streamlets":["cleaner"]}`; an empty list means every streamlet with an inlet |
-| `flow.ankka.thinkmorestupidless.com/reset-offsets-done` | the operator | the id of the last request it carried out |
-| `flow.ankka.thinkmorestupidless.com/state-epochs` | the operator | each Flink streamlet's state epoch, where it is not 1 |
+| `flow.ankka.cloud/reset-offsets` | `flow reset` | `{"id":"<uuid>","streamlets":["cleaner"]}`; an empty list means every streamlet with an inlet |
+| `flow.ankka.cloud/reset-offsets-done` | the operator | the id of the last request it carried out |
+| `flow.ankka.cloud/state-epochs` | the operator | each Flink streamlet's state epoch, where it is not 1 |
 
 A request whose id equals the done id is never carried out again. See
 [Rebuild from the start](../deploy/reset.md).

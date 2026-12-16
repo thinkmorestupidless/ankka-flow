@@ -3,8 +3,8 @@
 > The types of ankka-flow-pekko-streams: PekkoStreamlet's port and parameter factories, Stage, Logic, Emit, codecs, contracts, records, PekkoStreamlets' modes and PekkoHarness.
 
 Source: https://flow.ankka.cloud/reference/pekko-streams-sdk/
-`com.thinkmorestupidless::ankka-flow-pekko-streams`, package
-`com.thinkmorestupidless.ankka.flow.pekko`, for Scala 3.3 or later on Java 21.
+`cloud.ankka::ankka-flow-pekko-streams`, package
+`ankka.flow.pekko`, for Scala 3.3 or later on Java 21.
 
 ## PekkoStreamlet
 

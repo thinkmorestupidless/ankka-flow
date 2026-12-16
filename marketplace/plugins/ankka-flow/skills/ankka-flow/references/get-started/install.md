@@ -6,25 +6,26 @@ Source: https://flow.ankka.cloud/get-started/install/
 The `flow` CLI verifies a blueprint, writes the settings that run streamlets on a laptop, writes the
 `AnkkaFlow` resource a cluster runs, and requests resets. It is one native executable for macOS
 (Apple silicon and Intel) and Linux (x64 and arm64), with no JVM to install. The operator's image is
-published to a registry with every release, and each engine's SDK to Maven Central.
+published to a registry with every release, and each engine's SDK to ankka's Maven
+repository, `https://maven.ankka.cloud`, which needs no account.
 
 ## The `flow` CLI
 
 With Homebrew, on macOS or Linux:
 
 ```bash
-brew install thinkmorestupidless/tap/ankka-flow
+brew install ankka-cloud/tap/ankka-flow
 flow version
 ```
 
 `flow version` prints the CLI's version and the descriptor version it reads, as
 `flow <version>, descriptor 2.0`. The tap is the one ankka's CLI ships through, so
-`brew install thinkmorestupidless/tap/ankka` installs `ankka` beside `flow`; the two coexist, and
+`brew install ankka-cloud/tap/ankka` installs `ankka` beside `flow`; the two coexist, and
 `brew upgrade` moves each to its latest release.
 
 ### From a release archive
 
-Every [release](https://github.com/thinkmorestupidless/ankka-flow/releases) attaches one archive per
+Every [release](https://github.com/ankka-cloud/ankka-flow/releases) attaches one archive per
 platform, with a checksum beside it:
 
 | Platform | Archive |
@@ -40,7 +41,7 @@ your `PATH`:
 ```bash
 version="<version>"                                         # the release, such as 1.2.0
 platform=macos-arm64                                         # or macos-x64, linux-arm64, linux-x64
-base=https://github.com/thinkmorestupidless/ankka-flow/releases/download/v$version
+base=https://github.com/ankka-cloud/ankka-flow/releases/download/v$version
 curl -fsSLO "$base/ankka-flow-cli-$version-$platform.tar.gz"
 curl -fsSLO "$base/ankka-flow-cli-$version-$platform.tar.gz.sha256"
 shasum -a 256 -c "ankka-flow-cli-$version-$platform.tar.gz.sha256"
@@ -67,7 +68,7 @@ source](../contributing/building.md) is for it.
 ## The images
 
 Each release publishes the operator's image, and the sample's two streamlets' images, to
-`ghcr.io/thinkmorestupidless` with the release's version as the tag:
+`ghcr.io/ankka-cloud` with the release's version as the tag:
 
 | Image | What it is |
 |---|---|
@@ -76,7 +77,7 @@ Each release publishes the operator's image, and the sample's two streamlets' im
 | `sample-cart-counter` | the sample's Flink streamlet: Flink's own image with its jar |
 
 ```bash
-docker pull ghcr.io/thinkmorestupidless/ankka-flow-operator:<version>
+docker pull ghcr.io/ankka-cloud/ankka-flow-operator:<version>
 ```
 
 There is no image to add beside a streamlet: each streamlet's own image is all that runs it.
@@ -91,16 +92,20 @@ release of `flow` that verifies and deploys it.
 A Pekko Streams streamlet, in Scala 3.3 or later on Java 21:
 
 ```scala
-libraryDependencies += "com.thinkmorestupidless" %% "ankka-flow-pekko-streams" % "<version>"
+resolvers += "ankka" at "https://maven.ankka.cloud"
+
+libraryDependencies += "cloud.ankka" %% "ankka-flow-pekko-streams" % "<version>"
 ```
 
 A Flink streamlet, in Java 17 or later, with Flink's own modules `provided` by the image it runs in:
 
 ```scala
-libraryDependencies += "com.thinkmorestupidless" % "ankka-flow-flink" % "<version>"
+resolvers += "ankka" at "https://maven.ankka.cloud"
+
+libraryDependencies += "cloud.ankka" % "ankka-flow-flink" % "<version>"
 ```
 
-Its test harness is `com.thinkmorestupidless:ankka-flow-flink-testkit`, in the test scope.
+Its test harness is `cloud.ankka:ankka-flow-flink-testkit`, in the test scope.
 [Write a Pekko Streams streamlet](../build/pekko-streams-streamlet.md) and [Write a Flink
 streamlet](../build/flink-streamlet.md) set up each project in full.
 
@@ -116,7 +121,7 @@ streamlet](../build/flink-streamlet.md) set up each project in full.
 Clone the repository and work from its root:
 
 ```bash
-git clone https://github.com/thinkmorestupidless/ankka-flow.git
+git clone https://github.com/ankka-cloud/ankka-flow.git
 cd ankka-flow
 ```
 

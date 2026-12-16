@@ -15,9 +15,9 @@
 - **[Story]**: US1 (the docs and the pure tools), US2 (a pipeline read), US3 (a pipeline
   changed), US4 (connected without configuration)
 
-`CLI` = `cli/src/main/scala/com/thinkmorestupidless/ankka/flow/cli`, `MCP` = `CLI/mcp`, `CLIT` =
-`cli/src/test/scala/com/thinkmorestupidless/ankka/flow/cli`, `ANKKA` =
-`../ankka/cli/src/main/scala/com/thinkmorestupidless/ankka/cli/mcp`. "R*n*" is a section of
+`CLI` = `cli/src/main/scala/ankka/flow/cli`, `MCP` = `CLI/mcp`, `CLIT` =
+`cli/src/test/scala/ankka/flow/cli`, `ANKKA` =
+`../ankka/cli/src/main/scala/ankka/cli/mcp`. "R*n*" is a section of
 `research.md`, "V*n*" an item of its *Verify first* list.
 
 ---

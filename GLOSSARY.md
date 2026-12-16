@@ -86,7 +86,7 @@ platform.
 The digest published beside an archive, by which the archive is verified.
 
 ### tap
-The Homebrew repository `thinkmorestupidless/homebrew-tap`, through which ankka's CLI
+The Homebrew repository `ankka-cloud/homebrew-tap`, through which ankka's CLI
 and `flow` are installed.
 
 Avoid: repository alone

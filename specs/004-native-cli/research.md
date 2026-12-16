@@ -7,7 +7,7 @@ from code or documentation and not yet run; the task that touches it starts with
 
 **Decision**: `cli` gains `GraalVMNativeImagePlugin` (sbt-native-packager 1.11.7 is already in the
 build), `GraalVMNativeImage / name := "flow"`, `graalVMNativeImageCommand` from `GRAALVM_HOME` or
-`native-image` on `PATH`, and a `META-INF/native-image/com.thinkmorestupidless/ankka-flow-cli/
+`native-image` on `PATH`, and a `META-INF/native-image/cloud.ankka/ankka-flow-cli/
 native-image.properties` in the jar carrying `--no-fallback`, `-march=compatibility` and
 `-Dsun.misc.unsafe.memory.access=allow`, as ankka's `cli` does (`ankka/build.sbt` 686–720,
 `ankka/cli/.../native-image.properties`). `sbt cli/GraalVMNativeImage/packageBin` yields
@@ -120,7 +120,7 @@ pushes without force, retrying once on a non-fast-forward. **And ankka's job has
 way** — clone, write `Formula/ankka.rb`, commit, push — or its next release wipes `ankka-flow.rb`.
 That change is a pull request in ankka, small, and this feature's release must not be cut before
 it is merged. The spec's FR-012 ("MUST NOT touch any other formula") is only true of both.
-The pull request: https://github.com/thinkmorestupidless/ankka/pull/79 (branch
+The change in ankka (branch
 `homebrew-tap-no-force`): the job clones the tap, writes `Formula/ankka.rb` and the tap's README,
 commits, and pushes without force with one fetch-and-rebase retry; the tag it used to force-push
 to the tap is dropped, since Homebrew installs from the formula's `url`, not a tap tag.
@@ -137,7 +137,7 @@ could not update its own.
 ankka's `homebrew` job pushes with `TEMPLATE_REPO_TOKEN`; ankka-flow's `marketplace` job pushes
 with `MARKETPLACE_REPO_TOKEN`, which has write to `ankka-marketplace` only. **Decision**: a
 repository secret `HOMEBREW_TAP_TOKEN` on ankka-flow, a fine-grained token with contents write on
-`thinkmorestupidless/homebrew-tap`. Outside the repository, the maintainer's to set; the job fails
+`ankka-cloud/homebrew-tap`. Outside the repository, the maintainer's to set; the job fails
 naming the secret when it is missing. (Reusing `MARKETPLACE_REPO_TOKEN` by widening its scope is
 the maintainer's call; the workflow names one secret either way.)
 
@@ -161,7 +161,7 @@ is the tag's (FR-003, FR-010).
 
 ## R10. Documentation
 
-- `docs/get-started/install.md` is rewritten: `brew install thinkmorestupidless/tap/ankka-flow`
+- `docs/get-started/install.md` is rewritten: `brew install ankka-cloud/tap/ankka-flow`
   first; the archive per platform with `shasum -a 256 -c`; macOS's prompt for a downloaded binary;
   then the images, which are pulled from the registry as today. Building from source moves to
   `docs/contributing/` (a new page, *Build ankka-flow from source*, or a section of the existing
@@ -227,9 +227,9 @@ is the tag's (FR-003, FR-010).
 - **`brew audit` and `brew install --formula` cannot be run on a file** in this Homebrew
   (7.0.8): "Calling `brew audit [path]` is disabled", and `brew install` on a path answers with
   "To create a tap, run e.g. `brew tap-new`". Both were done through a throwaway local tap
-  (`brew tap-new thinkmorestupidless/flowtest`, the formula copied in with a `file://` URL to a
+  (`brew tap-new ankka-cloud/flowtest`, the formula copied in with a `file://` URL to a
   tarball of the local macOS arm64 binary and its checksum): `brew install
-  thinkmorestupidless/flowtest/ankka-flow` put `flow` on the path, `flow version` answered with the
+  ankka-cloud/flowtest/ankka-flow` put `flow` on the path, `flow version` answered with the
   build's version, `brew test` passed, `brew audit --strict` reported nothing, `brew style` passes,
   and `HOMEBREW_NO_AUTOREMOVE=1 brew uninstall ankka-flow` removed it, after which the tap was
   untapped. The formula's platform blocks are ankka's (`on_macos`/`on_linux` × `on_arm`/`on_intel`);
@@ -238,7 +238,7 @@ is the tag's (FR-003, FR-010).
   --generate-notes` under the workflow's own token (`contents: write` on the job) on the same
   organisation; `release-page` here does the same and finds the release on a re-run.
 - **The secret**: `HOMEBREW_TAP_TOKEN`, a fine-grained token with contents write on
-  `thinkmorestupidless/homebrew-tap`, set as a repository secret on ankka-flow by the maintainer.
+  `ankka-cloud/homebrew-tap`, set as a repository secret on ankka-flow by the maintainer.
   The `homebrew` job fails naming it when it is unset. V5 (two repositories' non-force pushes
   interleaving, with the retry) can only be shown by the pre-release tags, once ankka's pull
   request is merged and the secret is set.
@@ -251,8 +251,8 @@ is the tag's (FR-003, FR-010).
   succeeded first time; `images`, `sdk-python` and `marketplace` were skipped. Eight assets on the
   release. The tap gained `Formula/ankka-flow.rb` at `0.4.0-rc.1` in one commit by "ankka-flow
   release"; `Formula/ankka.rb` is byte-identical to before (the compare since ankka 0.10.0's commit
-  lists only the added file). `brew install thinkmorestupidless/tap/ankka-flow` on this Mac put
-  `flow 0.4.0-rc.1` on the path; `brew install thinkmorestupidless/tap/ankka` beside it upgraded
+  lists only the added file). `brew install ankka-cloud/tap/ankka-flow` on this Mac put
+  `flow 0.4.0-rc.1` on the path; `brew install ankka-cloud/tap/ankka` beside it upgraded
   `ankka` to 0.10.0, and both answer. (This Mac has a JDK; the binary does not look for one — it is
   a native image, and the Linux legs' runners prove the same binary on a machine without sbt's JDK
   on the path.)
@@ -274,7 +274,7 @@ is the tag's (FR-003, FR-010).
   now passes `--prerelease` for a tag with a hyphen.
 - **The local tap clone was mid-rebase**: a `brew update` had tried to replay an old local commit
   ("ankka 0.3.1", from an earlier hand test) onto the tap and left `Formula/ankka.rb` with conflict
-  markers, so `brew install thinkmorestupidless/tap/ankka` failed with a syntax error on this
+  markers, so `brew install ankka-cloud/tap/ankka` failed with a syntax error on this
   machine only (the file on GitHub is fine). `git reset --hard origin/main` in the tap's directory
   fixed it. Never commit by hand in a Homebrew tap clone.
 - **`v0.4.0-rc.2`** (run 37335766702), tagged on a commit that passed `--no-such-flag` to
@@ -285,13 +285,13 @@ is the tag's (FR-003, FR-010).
 - **`v0.4.0-rc.3`** (run 37335862741), on the branch head with the version-in-urls formula, the
   pre-release flag and the idempotent tap commit: every job succeeded, the release is marked a
   pre-release with eight assets, and the tap's `Formula/ankka-flow.rb` carries `0.4.0-rc.3` in its
-  four urls with no `version` line. `brew upgrade thinkmorestupidless/tap/ankka-flow` moved this
+  four urls with no `version` line. `brew upgrade ankka-cloud/tap/ankka-flow` moved this
   Mac from rc.1 to rc.3, `brew test` and `brew audit --strict` pass on the tapped formula, and
   `ankka 0.10.0` stays beside it.
 - **Cleanup**: the three rc releases and their tags are deleted (`gh release delete --cleanup-tag`);
   `v0.1.0`, `v0.2.0` and `v0.3.0` remain and never had release pages. The tap's rc commits are left
   as history, and `Formula/ankka-flow.rb` was removed from the tap by one ordinary commit, so until
-  the first real release `brew install thinkmorestupidless/tap/ankka-flow` answers "no formula"
+  the first real release `brew install ankka-cloud/tap/ankka-flow` answers "no formula"
   rather than a 404 on a deleted asset; `Formula/ankka.rb` was never touched. The rc.3 `flow` is
   still installed on this Mac; `brew upgrade` will move it to 0.4.0.
 - **Afterwards (feature 005)**: the three rc tags here each wrote `Formula/ankka-flow.rb` to the

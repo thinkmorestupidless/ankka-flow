@@ -37,7 +37,7 @@ design, (2) the descriptor module and the two SDKs, (3) the operator and CLI, (4
 
 ## Blocking
 
-- `sdks/pekko-streams/src/main/scala/com/thinkmorestupidless/ankka/flow/pekko/CommitAfterWrite.scala:116-128`
+- `sdks/pekko-streams/src/main/scala/ankka/flow/pekko/CommitAfterWrite.scala:116-128`
   — issue (blocking): when the stream fails, the held offsets are handed to the committer, and the
   committer commits them, so a record whose emits were only partly confirmed can be committed and
   its remaining emits lost.
@@ -153,12 +153,12 @@ design, (2) the descriptor module and the two SDKs, (3) the operator and CLI, (4
 
 ## Questions
 
-- `operator/src/main/scala/com/thinkmorestupidless/ankka/flow/operator/FlinkRendering.scala:63` —
+- `operator/src/main/scala/ankka/flow/operator/FlinkRendering.scala:63` —
   question: `store.flinkConfig ++ own` lets flow's keys override the store's, so a state store
   cannot set `restart-strategy.type` or the checkpoint interval for an installation. Is that the
   intent? If so, `deploy/install.md` should say which keys the `flink-config` entry cannot change.
   Answered: yes, intended: those keys carry the streamlet's own directories in the store, which state epochs and resets rest on, and the delivery the docs promise. `deploy/install.md` now lists every key the operator sets over `flink-config`, bce28c9.
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/flow/cli/AnkkaDeclarations.scala:42-46` —
+- `cli/src/main/scala/ankka/flow/cli/AnkkaDeclarations.scala:42-46` —
   question: a topic whose `contract` object has no string `name` is read as declaring no contract,
   and is then reported as `AnkkaTopicWithoutContract` rather than as a file it cannot read. Is
   ankka's `-o json` guaranteed never to print such an object? If not, refusing it would name the
@@ -280,7 +280,7 @@ None.
 ### Nits
   Resolved: rows for the malformed option, the unreadable file and each unreadable contract in `docs/reference/cli.md`; the contract row added to `contracts/cli.md` with the person's approval, 29dc0ad.
 
-- `sdks/pekko-streams/src/main/scala/com/thinkmorestupidless/ankka/flow/pekko/CommitAfterWrite.scala:95-108`
+- `sdks/pekko-streams/src/main/scala/ankka/flow/pekko/CommitAfterWrite.scala:95-108`
   — nitpick (non-blocking): `holdUntilNext` was inserted between `flowCommittingAfter` and its
   Scaladoc. That leaves two doc comments in a row, and the first (the runner's form) is now
   detached from the method it describes. Suggestion: move `holdUntilNext` and its comment above
@@ -292,7 +292,7 @@ None.
   1 MiB by default) before any broker sees it. The test is just as valid either way. Suggestion:
   "past the producer's request size limit".
   Resolved: both say the producer's request size limit, 29dc0ad.
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/flow/cli/AnkkaDeclarations.scala:53` —
+- `cli/src/main/scala/ankka/flow/cli/AnkkaDeclarations.scala:53` —
   nitpick (non-blocking): a `contract` that is not an object (a string, say) gets the same message
   as an object without a name, "a contract must have a name". Suggestion: "a contract must be an
   object with a name" for both branches. The suite's `endsWith` assertion changes with it.
@@ -300,7 +300,7 @@ None.
 ### Questions
   Resolved: a non-object contract is refused with "a contract must be an object", with its test case, 29dc0ad.
 
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/flow/cli/AnkkaDeclarations.scala:49` —
+- `cli/src/main/scala/ankka/flow/cli/AnkkaDeclarations.scala:49` —
   question: the new rule refuses a contract flow cannot read. A `fingerprint` that is present but
   not a string (`{"name": "x.v1", "fingerprint": 7}`) is still read as no fingerprint, and the port
   is then matched by name alone. That passes a check the file meant to make stricter. Should it be

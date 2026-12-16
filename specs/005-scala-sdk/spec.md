@@ -55,7 +55,7 @@ beside the Python one, so every page that shows Python can show Scala, and the R
 
 - Q: The glossary's 53 proposed terms (21 from the native-binary feature, 32 from this one): accept, reword or defer? → A: Accept all as written, each with an `Avoid:` line for its obvious synonyms; none remain proposed.
 - Q: Which Scala 3 and Java baseline does the published SDK require? → A: Scala 3.3 LTS and Java 21: the SDK is published for the LTS line and usable from any Scala 3.3 or later project, on Java 21 or later.
-- Q: What is the artifact's name on Maven Central? → A: `ankka-flow-sdk` in group `com.thinkmorestupidless`, resolved as `ankka-flow-sdk_3`: a project depends on `"com.thinkmorestupidless" %% "ankka-flow-sdk" % "<version>"`.
+- Q: What is the artifact's name on Maven Central? → A: `ankka-flow-sdk` in group `cloud.ankka`, resolved as `ankka-flow-sdk_3`: a project depends on `"cloud.ankka" %% "ankka-flow-sdk" % "<version>"`.
 - Q: How is the Scala sample built? → A: As a module of the repository's build, depending on the SDK module directly, so every commit proves the two together; the sample's README shows the published dependency line a reader's own project uses.
 
 ## User Scenarios & Testing *(mandatory)*
@@ -280,7 +280,7 @@ describe both SDKs.
 **The release**
 
 - **FR-016**: Every release tag MUST publish the SDK to Maven Central as the Scala 3 artifact
-  `ankka-flow-sdk` in the group `com.thinkmorestupidless`, the organisation ankka publishes to,
+  `ankka-flow-sdk` in the group `cloud.ankka`, the organisation ankka publishes to,
   versioned as the release, with no manual step, and MUST NOT publish twice for one version; a
   pre-release tag MUST NOT publish it.
 - **FR-016a**: The published SDK MUST be usable from a project on Scala 3.3 LTS or any later Scala
@@ -314,7 +314,7 @@ describe both SDKs.
   conversation the sidecar can have with it.
 - **descriptor fixtures**: the six declared streamlets whose descriptor bytes every SDK must
   reproduce.
-- **artifact**: the SDK as published to Maven Central, `com.thinkmorestupidless:ankka-flow-sdk_3`,
+- **artifact**: the SDK as published to Maven Central, `cloud.ankka:ankka-flow-sdk_3`,
   at a release's version.
 
 ## Success Criteria *(mandatory)*

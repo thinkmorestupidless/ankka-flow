@@ -54,7 +54,7 @@ for both — doubles the publish for artifacts whose 3.3 build already serves 3.
 
 ## R3. The SDK's shape: a class, members as declarations, `process` over a batch
 
-**Decision**: package `com.thinkmorestupidless.ankka.flow.sdk`, artifact `ankka-flow-sdk`. A
+**Decision**: package `ankka.flow.sdk`, artifact `ankka-flow-sdk`. A
 streamlet is a subclass of `abstract class Streamlet(name: String, description: String = "")`.
 Ports and parameters are `val`s built with the base class's protected factories — `inlet("in",
 schemaName = "cart-events.v1")`, `outlet("valid", schemaName = ...)`, `graphDeltaOutlet("deltas")`,
@@ -80,7 +80,7 @@ macro — a macro is a second thing to learn and to maintain across compiler ver
 
 ## R4. The descriptor is written by a main, run from the build
 
-**Decision**: `com.thinkmorestupidless.ankka.flow.sdk.Descriptor` is a `main` taking the
+**Decision**: `ankka.flow.sdk.Descriptor` is a `main` taking the
 streamlet's class name and a path, with `--check`: it constructs the streamlet (a no-argument
 constructor is the rule, as in Python), builds the discovery `Spec` with
 `SdkInfo("ankka-flow-scala", BuildInfo.version)`, validates it, and writes `DescriptorJson.write`
@@ -150,7 +150,7 @@ run for what an in-process server does in milliseconds.
 
 ## R7. The harness, name for name
 
-**Decision**: `com.thinkmorestupidless.ankka.flow.sdk.testkit.Harness(streamlet, config:
+**Decision**: `ankka.flow.sdk.testkit.Harness(streamlet, config:
 Map[String, String] = Map.empty)`; `inlet(name).put(value, key, headers)`; `run(partitions:
 Option[Array[Byte]] => Int = Harness.singlePartition, maxRecords: Option[Int] = None)`;
 `outlet(name).records: Vector[Record]`; `failures: Vector[Failure(batch, error)]`; `skipped:
@@ -196,7 +196,7 @@ ci-release` with `CI_SONATYPE_RELEASE: sonaBundle` and uploads the bundle to the
 with `publishingType=AUTOMATIC` — the step copied from ankka, with the bundle named
 `ankka-flow-<version>`. Secrets: `PGP_SECRET`, `PGP_PASSPHRASE`, `SONATYPE_USERNAME`,
 `SONATYPE_PASSWORD`, set on ankka-flow by the maintainer; the job fails naming the first one unset.
-The `com.thinkmorestupidless` namespace is already claimed on the portal by ankka.
+The `cloud.ankka` namespace is already claimed on the portal by ankka.
 
 **Verify first**: the local rehearsal — `sbt -Dflow.release.local=/tmp/m2 publishSigned` with a
 throwaway key — produces `ankka-flow-sdk_3` and `ankka-flow-protocol_3` POMs with the dependency

@@ -1,9 +1,9 @@
 package fixture;
 
-import com.thinkmorestupidless.ankka.flow.flink.Codec;
-import com.thinkmorestupidless.ankka.flow.flink.Contract;
-import com.thinkmorestupidless.ankka.flow.flink.FlinkContext;
-import com.thinkmorestupidless.ankka.flow.flink.FlinkStreamlet;
+import ankka.flow.flink.Codec;
+import ankka.flow.flink.Contract;
+import ankka.flow.flink.FlinkContext;
+import ankka.flow.flink.FlinkStreamlet;
 
 /** The `every-type` descriptor fixture, declared in the Flink SDK. */
 public final class EveryType extends FlinkStreamlet {

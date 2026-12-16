@@ -28,7 +28,7 @@ their cart, and drops the rest:
 <!-- languages: scala; a Pekko Streams streamlet is written in Scala -->
 <!-- include: samples/cart-pipeline/cleaner/src/test/scala/cart/cleaner/CleanerSuite.scala#test -->
 ```scala
-import com.thinkmorestupidless.ankka.flow.pekko.{PekkoHarness, Record}
+import ankka.flow.pekko.{PekkoHarness, Record}
 
 class CleanerSuite extends munit.FunSuite:
 
@@ -87,8 +87,8 @@ event carries:
 <!-- languages: java; a Flink streamlet is written in Java -->
 <!-- include: samples/cart-pipeline/counter/src/test/java/cart/counter/CartCounterTest.java#counter-test -->
 ```java
-import com.thinkmorestupidless.ankka.flow.flink.Record;
-import com.thinkmorestupidless.ankka.flow.flink.testkit.FlinkHarness;
+import ankka.flow.flink.Record;
+import ankka.flow.flink.testkit.FlinkHarness;
 import java.util.Comparator;
 import java.util.List;
 import org.junit.jupiter.api.Test;

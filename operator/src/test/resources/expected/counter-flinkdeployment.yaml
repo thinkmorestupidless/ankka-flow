@@ -3,13 +3,13 @@ kind: FlinkDeployment
 metadata:
   labels:
     app.kubernetes.io/managed-by: ankka-flow
-    flow.ankka.thinkmorestupidless.com/pipeline: cart
-    flow.ankka.thinkmorestupidless.com/streamlet: counter
+    flow.ankka.cloud/pipeline: cart
+    flow.ankka.cloud/streamlet: counter
     app.kubernetes.io/name: cart-counter
   name: flow-cart-counter
   namespace: shop
   ownerReferences:
-  - apiVersion: flow.ankka.thinkmorestupidless.com/v1alpha1
+  - apiVersion: flow.ankka.cloud/v1alpha1
     kind: AnkkaFlow
     blockOwnerDeletion: true
     controller: true
@@ -46,10 +46,10 @@ spec:
       labels:
         app.kubernetes.io/managed-by: ankka-flow
         app.kubernetes.io/name: cart-counter
-        flow.ankka.thinkmorestupidless.com/pipeline: cart
-        flow.ankka.thinkmorestupidless.com/streamlet: counter
+        flow.ankka.cloud/pipeline: cart
+        flow.ankka.cloud/streamlet: counter
       annotations:
-        flow.ankka.thinkmorestupidless.com/config-hash: 7c931c63f4e3c85ebfe6cd1255ab5da5648004f358fa3bfa8b621940168ab780
+        flow.ankka.cloud/config-hash: 7c931c63f4e3c85ebfe6cd1255ab5da5648004f358fa3bfa8b621940168ab780
     spec:
       securityContext:
         fsGroup: 9999

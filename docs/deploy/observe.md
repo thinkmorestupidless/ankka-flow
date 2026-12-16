@@ -105,11 +105,11 @@ kubectl -n shop get events --field-selector involvedObject.kind=FlinkDeployment
 
 A Pekko Streams streamlet's pods have one container, `streamlet`. A Flink streamlet's job manager and
 task managers have Flink's `flink-main-container`. Every pod carries the labels
-`flow.ankka.thinkmorestupidless.com/pipeline` and `flow.ankka.thinkmorestupidless.com/streamlet`:
+`flow.ankka.cloud/pipeline` and `flow.ankka.cloud/streamlet`:
 
 ```bash
-kubectl -n shop logs -l flow.ankka.thinkmorestupidless.com/streamlet=cleaner
-kubectl -n shop logs -l flow.ankka.thinkmorestupidless.com/streamlet=counter --all-containers
+kubectl -n shop logs -l flow.ankka.cloud/streamlet=cleaner
+kubectl -n shop logs -l flow.ankka.cloud/streamlet=counter --all-containers
 ```
 
 `flow mcp`'s `pipeline_logs` tool reads the last lines of every container of every pod with those

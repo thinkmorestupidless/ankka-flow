@@ -21,7 +21,7 @@ This is the test of the sample's cleaner, which keeps the cart events within its
 their cart, and drops the rest:
 
 ```scala
-import com.thinkmorestupidless.ankka.flow.pekko.{PekkoHarness, Record}
+import ankka.flow.pekko.{PekkoHarness, Record}
 
 class CleanerSuite extends munit.FunSuite:
 
@@ -78,8 +78,8 @@ This is the test of the sample's counter, which counts each cart's events in win
 event carries:
 
 ```java
-import com.thinkmorestupidless.ankka.flow.flink.Record;
-import com.thinkmorestupidless.ankka.flow.flink.testkit.FlinkHarness;
+import ankka.flow.flink.Record;
+import ankka.flow.flink.testkit.FlinkHarness;
 import java.util.Comparator;
 import java.util.List;
 import org.junit.jupiter.api.Test;

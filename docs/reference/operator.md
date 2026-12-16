@@ -49,8 +49,8 @@ The ClusterRole grants:
 
 | API group | resources | verbs |
 |---|---|---|
-| `flow.ankka.thinkmorestupidless.com` | `ankkaflows` | get, list, watch, patch, update |
-| `flow.ankka.thinkmorestupidless.com` | `ankkaflows/status` | get, update, patch |
+| `flow.ankka.cloud` | `ankkaflows` | get, list, watch, patch, update |
+| `flow.ankka.cloud` | `ankkaflows/status` | get, update, patch |
 | `apps` | `deployments` | get, list, watch, create, update, patch, delete |
 | `flink.apache.org` | `flinkdeployments` | get, list, watch, create, patch, delete |
 | `apiextensions.k8s.io` | `customresourcedefinitions` | get |
@@ -123,5 +123,5 @@ operator logs each event it records, at `warn` for a Warning and `info` otherwis
 
 Deleting an `AnkkaFlow` deletes everything the operator rendered for it, through owner references. With
 `onDelete.managedTopics: Delete`, the operator holds the finalizer
-`flow.ankka.thinkmorestupidless.com/managed-topics` until it has deleted the managed topics. Unmanaged
+`flow.ankka.cloud/managed-topics` until it has deleted the managed topics. Unmanaged
 topics are never deleted.

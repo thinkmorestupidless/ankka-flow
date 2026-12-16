@@ -1,11 +1,10 @@
-# The documentation build. The tool is ankka's: everything specific to this repository is `extra.docs`
-# in mkdocs.yml, and `uv run --project tools/docs docs build` here does what it does there. See
-# docs/contributing/documentation.md, and the same page in ankka's documentation for the rules.
+# Kept by ankka's documentation tool (`docs init`). Edits are written over.
+# The documentation build. Everything specific to this repository is `extra.docs` in mkdocs.yml.
 [project]
 name = "ankka-flow-docs"
 version = "0.0.0"
-description = "Builds ankka-flow's documentation with ankka's docs tool."
+description = "Builds ankka-flow's documentation with ankka's documentation tool."
 requires-python = ">=3.12"
 dependencies = [
-    "ankka-docs @ git+https://github.com/thinkmorestupidless/ankka@v0.18.0#subdirectory=tools/docs",
+    "ankka-docs @ git+https://github.com/ankka-cloud/ankka@v0.20.1#subdirectory=tools/docs",
 ]

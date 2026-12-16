@@ -8,7 +8,7 @@ related: [build/flink-streamlet.md, reference/descriptor.md, reference/streamlet
 
 # Flink SDK
 
-`com.thinkmorestupidless:ankka-flow-flink`, package `com.thinkmorestupidless.ankka.flow.flink`,
+`cloud.ankka:ankka-flow-flink`, package `ankka.flow.flink`,
 for Java 17 or later and Flink 2.2. Flink's modules are `provided`: the image supplies them.
 
 ## FlinkStreamlet
@@ -66,8 +66,8 @@ lasts only while the process runs.
 
 ## FlinkHarness
 
-`com.thinkmorestupidless:ankka-flow-flink-testkit`, package
-`com.thinkmorestupidless.ankka.flow.flink.testkit`.
+`cloud.ankka:ankka-flow-flink-testkit`, package
+`ankka.flow.flink.testkit`.
 
 | Method | What it does |
 |---|---|

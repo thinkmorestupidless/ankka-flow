@@ -1,9 +1,9 @@
 package cart.counter;
 
-import com.thinkmorestupidless.ankka.flow.flink.Codec;
-import com.thinkmorestupidless.ankka.flow.flink.Contract;
-import com.thinkmorestupidless.ankka.flow.flink.FlinkContext;
-import com.thinkmorestupidless.ankka.flow.flink.FlinkStreamlet;
+import ankka.flow.flink.Codec;
+import ankka.flow.flink.Contract;
+import ankka.flow.flink.FlinkContext;
+import ankka.flow.flink.FlinkStreamlet;
 
 /** The `cart-counter` descriptor fixture's declaration; the sample's streamlet has its logic. */
 public final class CartCounter extends FlinkStreamlet {

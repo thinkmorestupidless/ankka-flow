@@ -13,7 +13,7 @@ arm64). Homebrew installs it from the tap ankka's CLI ships through; every relea
 archive and a checksum per platform, and [Install the tools](../get-started/install.md) covers both:
 
 ```bash
-brew install thinkmorestupidless/tap/ankka-flow
+brew install ankka-cloud/tap/ankka-flow
 flow version
 ```
 
@@ -194,7 +194,7 @@ It reads the `AnkkaFlow` and the pods labelled with its pipeline, then refuses w
 | no streamlet has an inlet | `pipeline <pipeline> has no streamlets with inlets to reset` |
 | a target's `replicas` is not 0, or it still has pods | `cannot reset offsets while streamlets are running: [<name>] is not scaled to 0; [<name>] still has <n> pod(s). Stop them first: …` |
 
-Otherwise it writes the annotation `flow.ankka.thinkmorestupidless.com/reset-offsets` with
+Otherwise it writes the annotation `flow.ankka.cloud/reset-offsets` with
 `{"id":"<uuid>","streamlets":[…]}` and prints `reset requested for '<pipeline>': <uuid>`. An empty
 `streamlets` list means every streamlet with an inlet.
 

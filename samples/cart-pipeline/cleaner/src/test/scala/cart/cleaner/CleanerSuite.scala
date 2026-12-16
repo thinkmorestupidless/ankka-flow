@@ -3,7 +3,7 @@ package cart.cleaner
 import java.nio.charset.StandardCharsets.UTF_8
 
 // docs:start test
-import com.thinkmorestupidless.ankka.flow.pekko.{PekkoHarness, Record}
+import ankka.flow.pekko.{PekkoHarness, Record}
 
 class CleanerSuite extends munit.FunSuite:
 
@@ -54,6 +54,6 @@ class CleanerSuite extends munit.FunSuite:
       ),
       UTF_8
     )
-    import com.thinkmorestupidless.ankka.flow.descriptor.{DescriptorJson, SdkInfo}
+    import ankka.flow.descriptor.{DescriptorJson, SdkInfo}
     assertEquals(DescriptorJson.write(Cleaner.descriptor(SdkInfo("fixture", "0.0.0"))), fixture)
   }

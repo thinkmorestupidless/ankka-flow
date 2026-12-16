@@ -8,7 +8,7 @@
 > descriptor file is canonical JSON defined in `protocol/DESCRIPTOR.md` (R5). Readiness and liveness
 > are files, metrics come from the Prometheus JMX exporter with Cloudflow's rules (R7). A stalled
 > partition is a Kubernetes Event raised by the sidecar (R9). The CRD group is
-> `flow.ankka.thinkmorestupidless.com` (R11). Deploy-time overrides are merged by the CLI and
+> `flow.ankka.cloud` (R11). Deploy-time overrides are merged by the CLI and
 > cluster secrets by the operator (R12). The operator writes Kubernetes Events (R13).
 
 The behaviour is in `specs/001-version-one/spec.md`. This is how it is built. Nothing here is

@@ -3,26 +3,26 @@ import com.typesafe.sbt.packager.docker.DockerPlugin
 import com.typesafe.sbt.packager.archetypes.JavaAppPackaging
 
 ThisBuild / scalaVersion := V.scala
-ThisBuild / organization := "com.thinkmorestupidless"
+ThisBuild / organization := "cloud.ankka"
 // No `ThisBuild / version`: sbt-dynver derives it from the nearest tag, as in ankka.
 ThisBuild / versionScheme := Some("early-semver")
-ThisBuild / homepage      := Some(url("https://github.com/thinkmorestupidless/ankka-flow"))
+ThisBuild / homepage      := Some(url("https://github.com/ankka-cloud/ankka-flow"))
 ThisBuild / licenses := List("Apache-2.0" -> url("https://www.apache.org/licenses/LICENSE-2.0"))
 ThisBuild / developers := List(
   Developer(
-    "thinkmorestupidless",
+    "ankka-cloud",
     "Trevor Burton-McCreadie",
     "",
-    url("https://github.com/thinkmorestupidless")
+    url("https://github.com/ankka-cloud")
   )
 )
 
-// What is published to Maven Central: `descriptor` (ankka-flow-descriptor_3), `pekkoSdk`
+// What is published to maven.ankka.cloud: `descriptor` (ankka-flow-descriptor_3), `pekkoSdk`
 // (ankka-flow-pekko-streams_3), `flinkSdk` (ankka-flow-flink) and `flinkTestkit`
 // (ankka-flow-flink-testkit), by `sbt ci-release` from the release workflow.
 // Every other module sets `publish / skip`. `-Dflow.release.local=<dir>` points `publishSigned` at a
 // Maven-layout directory instead, so signing, sources, javadoc and the POMs are rehearsed end to end
-// without the portal, as ankka's `-Dankka.release.local` does.
+// without publishing, as ankka's `-Dankka.release.local` does.
 ThisBuild / publishTo := sys.props
   .get("flow.release.local")
   .map(dir =>
@@ -42,7 +42,7 @@ lazy val dockerSettings = Seq(
   dockerUpdateLatest := true,
   dockerRepository   := sys.env.get("DOCKER_REPOSITORY"),
   dockerLabels ++= Map(
-    "org.opencontainers.image.source"      -> "https://github.com/thinkmorestupidless/ankka-flow",
+    "org.opencontainers.image.source"      -> "https://github.com/ankka-cloud/ankka-flow",
     "org.opencontainers.image.licenses"    -> "Apache-2.0",
     "org.opencontainers.image.title"       -> (Docker / packageName).value,
     "org.opencontainers.image.description" -> s"${(Docker / packageName).value}, part of ankka-flow"
@@ -158,7 +158,7 @@ lazy val pekkoSdk = project
   .settings(
     name             := "ankka-flow-pekko-streams",
     buildInfoKeys    := Seq[BuildInfoKey](BuildInfoKey.action("version")(sdkVersion.value)),
-    buildInfoPackage := "com.thinkmorestupidless.ankka.flow.pekko",
+    buildInfoPackage := "ankka.flow.pekko",
     buildInfoObject  := "PekkoSdkBuildInfo",
     // The cart-cleaner fixture states its inlet's schema; the suite reads it from the sample.
     Test / unmanagedResourceDirectories +=
@@ -410,7 +410,7 @@ lazy val crd = project
 
 lazy val operatorBuildInfo = Seq(
   buildInfoKeys    := Seq[BuildInfoKey](version),
-  buildInfoPackage := "com.thinkmorestupidless.ankka.flow.operator"
+  buildInfoPackage := "ankka.flow.operator"
 )
 
 /** The operator: renders AnkkaFlow resources into topics, Secrets and Deployments. */
@@ -447,7 +447,7 @@ lazy val operator = project
     Test / test     := (Test / test).dependsOn(clusterImages).value,
     Test / testOnly := (Test / testOnly).dependsOn(clusterImages).evaluated,
     Test / javaOptions += s"-Dflow.image.tag=${(Docker / version).value}",
-    Compile / mainClass := Some("com.thinkmorestupidless.ankka.flow.operator.Main"),
+    Compile / mainClass := Some("ankka.flow.operator.Main"),
     libraryDependencies ++= Seq(
       fabric8,
       jacksonScala,
@@ -462,7 +462,7 @@ lazy val operator = project
 
 lazy val cliBuildInfo = Seq(
   buildInfoKeys    := Seq[BuildInfoKey](version),
-  buildInfoPackage := "com.thinkmorestupidless.ankka.flow.cli"
+  buildInfoPackage := "ankka.flow.cli"
 )
 
 /**
@@ -497,7 +497,7 @@ lazy val cli = project
     name           := "ankka-flow-cli",
     publish / skip := true,
     Compile / resourceGenerators += docsPages.taskValue,
-    Compile / mainClass := Some("com.thinkmorestupidless.ankka.flow.cli.Main"),
+    Compile / mainClass := Some("ankka.flow.cli.Main"),
     // `sbt cli/stage` is the JVM build: cli/target/universal/stage/bin/flow. On a JDK 24 or later
     // Scala 3's lazy vals draw a deprecation warning about sun.misc.Unsafe on every command; the
     // native build has the same flag in its native-image.properties, so the two print the same.

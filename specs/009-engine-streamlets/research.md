@@ -299,7 +299,7 @@ the request pending; once stopped it resets each inlet's group to earliest
 
 For a Flink streamlet the operator also (a) deletes the `FlinkDeployment`, which removes its
 high-availability metadata, and (b) advances the streamlet's **state epoch**, a number in the
-annotation `flow.ankka.thinkmorestupidless.com/state-epochs` (`{"counter": 2}`). The epoch is
+annotation `flow.ankka.cloud/state-epochs` (`{"counter": 2}`). The epoch is
 part of every state path and of the transactional id prefix, so the job that starts next finds
 no state. The previous epoch's files stay in the state store until the store's own lifecycle
 rule or a person removes them; the reset page and the limitations page say so.

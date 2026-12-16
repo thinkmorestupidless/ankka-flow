@@ -50,7 +50,7 @@ descriptor check in CI (R12; quickstart.md).
 `kustomization/overlays/neo4j` for a development Neo4j installed by `just neo4j-up`), Docker
 Compose for the laptop loop (the sample's compose file adds Neo4j and a sidecar in stage mode).
 Images: the sidecar image gains the driver and the stage; the sample's mapper image is published as
-`ghcr.io/thinkmorestupidless/sample-checkout-graph`.
+`ghcr.io/ankka-cloud/sample-checkout-graph`.
 
 **Project Type**: the existing sbt build; every module but `crd` changes (`protocol`: built-in
 descriptors; `blueprint`: the `builtin/` lookup; `crd`: the `builtin` field; `sidecar`: the stage;

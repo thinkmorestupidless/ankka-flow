@@ -71,13 +71,13 @@ the credentials of its own topics only.
     `AnkkaFlow` resource; the operator adds only the Kafka cluster settings (from `kafka-cluster-<name>`
     Secrets) and, for Flink, the state store (`flink-state`). Credentials never appear in a blueprint,
     a resource or an image.
-13. **`flow` is installed, not built.** `brew install thinkmorestupidless/tap/ankka-flow`, or a
+13. **`flow` is installed, not built.** `brew install ankka-cloud/tap/ankka-flow`, or a
     release's `ankka-flow-cli-<version>-<platform>.tar.gz` verified with its `.sha256`, for macOS
     arm64 and x64 and Linux arm64 and x64; one native binary, no JVM. Building it from source is for
     changing ankka-flow or another platform.
 14. **A streamlet starts from the sample, not a template.** `samples/cart-pipeline` holds a Pekko
     Streams cleaner and a Flink counter with their tests, descriptors, blueprint and image builds; a
-    project depends on the SDK from Maven Central (`ankka-flow-pekko-streams`, or `ankka-flow-flink`
+    project depends on the SDK from `https://maven.ankka.cloud` (`ankka-flow-pekko-streams`, or `ankka-flow-flink`
     with `ankka-flow-flink-testkit`).
 15. **`flow mcp` gives a coding agent the CLI as tools.** `verify_blueprint`, `generate_resource`,
     `flow_version`, `search_docs` and `read_doc` need no cluster; `list_pipelines`, `get_pipeline`,

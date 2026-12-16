@@ -12,7 +12,7 @@ What a streamlet author writes against. Signatures are the promise; bodies are t
 - A harness runs the logic with no broker and no cluster.
 - The same main runs in an image and on a laptop.
 
-## Pekko Streams: `com.thinkmorestupidless.ankka.flow.pekko` (`ankka-flow-pekko-streams_3`)
+## Pekko Streams: `ankka.flow.pekko` (`ankka-flow-pekko-streams_3`)
 
 ```scala
 abstract class PekkoStreamlet(val name: String, val description: String = ""):
@@ -53,7 +53,7 @@ Promises: at least once; a record's offset is committed only after every `Emit` 
 confirmed; a failure restarts the stream from the last commit, indefinitely; per-key order within
 a partition; no window, timer or store.
 
-## Flink: `com.thinkmorestupidless.ankka.flow.flink` (`ankka-flow-flink`, Java 17)
+## Flink: `ankka.flow.flink` (`ankka-flow-flink`, Java 17)
 
 ```java
 public abstract class FlinkStreamlet {

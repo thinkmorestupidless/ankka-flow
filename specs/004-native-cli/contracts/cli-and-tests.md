@@ -14,7 +14,7 @@ sbt cli/GraalVMNativeImage/packageBin      # the native binary: cli/target/graal
 ```
 
 The second needs a GraalVM `native-image` on `PATH` or `GRAALVM_HOME` set. What the image must
-carry is declared in the jar under `META-INF/native-image/com.thinkmorestupidless/ankka-flow-cli/`:
+carry is declared in the jar under `META-INF/native-image/cloud.ankka/ankka-flow-cli/`:
 `native-image.properties` (the flags) and the reachability configuration (reflection, resources,
 serialization), so any native build of this jar gets it right.
 

@@ -6,11 +6,11 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: ankkaflows.flow.ankka.thinkmorestupidless.com
+  name: ankkaflows.flow.ankka.cloud
   labels:
     app.kubernetes.io/managed-by: ankka-flow
 spec:
-  group: flow.ankka.thinkmorestupidless.com
+  group: flow.ankka.cloud
   # Namespaced: owner references only work within a namespace, which is what makes deleting a
   # pipeline delete its Deployments and Secrets.
   scope: Namespaced

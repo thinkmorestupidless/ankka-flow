@@ -3,11 +3,11 @@
   <img src="docs/assets/brand/ankka-flow-lockup-black.png" alt="ankka-flow" width="400">
 </picture>
 
-[![ci](https://github.com/thinkmorestupidless/ankka-flow/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/thinkmorestupidless/ankka-flow/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![ci](https://github.com/ankka-cloud/ankka-flow/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/ankka-cloud/ankka-flow/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-[![java 21+](https://img.shields.io/badge/java-21%2B-007396?logo=openjdk&logoColor=white)](docs/get-started/install.md) [![maven central](https://img.shields.io/maven-central/v/com.thinkmorestupidless/ankka-flow-pekko-streams_3?label=maven%20central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/com.thinkmorestupidless/ankka-flow-pekko-streams_3)
+[![java 21+](https://img.shields.io/badge/java-21%2B-007396?logo=openjdk&logoColor=white)](docs/get-started/install.md) [![maven.ankka.cloud](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fmaven.ankka.cloud%2Fcloud%2Fankka%2Fankka-flow-pekko-streams_3%2Fmaven-metadata.xml&label=maven.ankka.cloud&logo=apachemaven&logoColor=white)](docs/get-started/install.md)
 
-Streaming pipelines beside [ankka](https://github.com/thinkmorestupidless/ankka). A pipeline is a
+Streaming pipelines beside [ankka](https://github.com/ankka-cloud/ankka). A pipeline is a
 graph of **streamlets**, each with typed inlets and outlets, wired by a **blueprint** over Kafka
 topics. A streamlet is written against one engine's own API, **Pekko Streams** for a stage that
 cleans, reshapes or routes each record, **Apache Flink** for one that keeps windows or state, and the
@@ -30,7 +30,7 @@ what is not a cart event and passes the rest on:
 ```scala
 import com.github.plokhotnyuk.jsoniter_scala.core.{JsonValueCodec, readFromArray}
 import com.github.plokhotnyuk.jsoniter_scala.macros.JsonCodecMaker
-import com.thinkmorestupidless.ankka.flow.pekko.*
+import ankka.flow.pekko.*
 
 import scala.util.Try
 
@@ -80,15 +80,15 @@ The counter keeps a window per cart, by the time each event carries:
 
 <!-- include: samples/cart-pipeline/counter/src/main/java/cart/counter/CartCounter.java#counter -->
 ```java
-import com.thinkmorestupidless.ankka.flow.flink.Codec;
-import com.thinkmorestupidless.ankka.flow.flink.Contract;
-import com.thinkmorestupidless.ankka.flow.flink.FlinkContext;
-import com.thinkmorestupidless.ankka.flow.flink.FlinkStreamlet;
-import com.thinkmorestupidless.ankka.flow.flink.FlinkStreamlets;
-import com.thinkmorestupidless.ankka.flow.flink.Inlet;
-import com.thinkmorestupidless.ankka.flow.flink.Outlet;
-import com.thinkmorestupidless.ankka.flow.flink.Parameter;
-import com.thinkmorestupidless.ankka.flow.flink.Record;
+import ankka.flow.flink.Codec;
+import ankka.flow.flink.Contract;
+import ankka.flow.flink.FlinkContext;
+import ankka.flow.flink.FlinkStreamlet;
+import ankka.flow.flink.FlinkStreamlets;
+import ankka.flow.flink.Inlet;
+import ankka.flow.flink.Outlet;
+import ankka.flow.flink.Parameter;
+import ankka.flow.flink.Record;
 import java.time.Duration;
 import org.apache.flink.api.common.eventtime.WatermarkStrategy;
 import org.apache.flink.api.common.functions.AggregateFunction;
@@ -224,7 +224,7 @@ samples/cart-pipeline/verify.sh localhost:9092              # the counts per car
 
 ```bash
 just up                                              # kind, both operators, MinIO, a development Kafka
-brew install thinkmorestupidless/tap/ankka-flow      # the flow CLI; or the release archive for your platform
+brew install ankka-cloud/tap/ankka-flow      # the flow CLI; or the release archive for your platform
 flow generate samples/cart-pipeline/blueprint.conf --descriptors samples/cart-pipeline/flow \
   --image cleaner=sample-cart-cleaner:latest --image counter=sample-cart-counter:latest \
   -n shop | kubectl apply -f -

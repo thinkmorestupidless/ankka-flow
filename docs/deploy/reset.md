@@ -35,7 +35,7 @@ flow.streamlets.counter { replicas = 0 }
 ```bash
 flow generate blueprint.conf --descriptors flow --conf prod.conf --conf stop.conf \
   --images images.conf -n shop | kubectl apply -f -
-kubectl -n shop get pods -l flow.ankka.thinkmorestupidless.com/pipeline=carts
+kubectl -n shop get pods -l flow.ankka.cloud/pipeline=carts
 ```
 
 Wait until the Pekko Streams streamlets' pods are gone and each Flink streamlet's status says
@@ -64,7 +64,7 @@ suspended, it records `ResetRefused` with `reset <id> waits: …` and tries agai
 
 For each Flink streamlet it then deletes the streamlet's `FlinkDeployment`, which removes the
 job's high-availability records, advances its state epoch, recorded in the resource's annotation
-`flow.ankka.thinkmorestupidless.com/state-epochs`, and records `StateDiscarded`, naming the new
+`flow.ankka.cloud/state-epochs`, and records `StateDiscarded`, naming the new
 epoch and where the earlier one's files are. The `FlinkDeployment` is made again, suspended, at
 the new epoch.
 
@@ -84,7 +84,7 @@ ResetOffsets   ankkaflow/carts   carts.counter.in: 6 partition(s) of 'carts.clea
 
 A group that could not be reset is `ResetOffsetsFailed`, with Kafka's reason; the pipeline itself is not
 failed by it. When every group has been handled, the operator writes the request's id to the annotation
-`flow.ankka.thinkmorestupidless.com/reset-offsets-done`, so the same request is never carried out again,
+`flow.ankka.cloud/reset-offsets-done`, so the same request is never carried out again,
 even after the operator restarts. A new reset is a new request with a new id.
 
 ## Start the streamlets again

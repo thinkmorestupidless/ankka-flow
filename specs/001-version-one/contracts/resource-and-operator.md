@@ -40,14 +40,14 @@ defaults.
 ## The resource
 
 ```yaml
-apiVersion: flow.ankka.thinkmorestupidless.com/v1alpha1
+apiVersion: flow.ankka.cloud/v1alpha1
 kind: AnkkaFlow
 metadata:
   name: cart
   namespace: shop
   annotations:
-    flow.ankka.thinkmorestupidless.com/reset-offsets: '{"id":"7f3c…","streamlets":["router"]}'   # by flow reset
-    flow.ankka.thinkmorestupidless.com/reset-offsets-done: '7f3c…'                              # by the operator
+    flow.ankka.cloud/reset-offsets: '{"id":"7f3c…","streamlets":["router"]}'   # by flow reset
+    flow.ankka.cloud/reset-offsets-done: '7f3c…'                              # by the operator
 spec:
   pipeline: cart
   version: "0.3.1"
@@ -104,7 +104,7 @@ kind: Secret
 metadata:
   name: kafka-cluster-default          # kafka-cluster-<name>
   namespace: ankka-flow                # FLOW_KAFKA_CLUSTERS_NAMESPACE
-  labels: { flow.ankka.thinkmorestupidless.com/kafka-cluster: default }   # a convention; Secrets are found by the name prefix
+  labels: { flow.ankka.cloud/kafka-cluster: default }   # a convention; Secrets are found by the name prefix
 stringData:
   bootstrap.servers: kafka.kafka.svc:9092
   connection-config: |
@@ -138,10 +138,10 @@ Each also has a system property `flow.operator.<kebab-name>` for tests, as ankka
 - A `ServiceAccount` `flow-<pipeline>`, a `Role` allowing `create` on `events.k8s.io/events`, and
   a `RoleBinding`, once per pipeline (for the sidecar's stall warnings).
 - A `Deployment` `flow-<pipeline>-<streamlet>`, `replicas` from the spec, `RollingUpdate` with
-  `maxSurge 1, maxUnavailable 0`, labels `flow.ankka.thinkmorestupidless.com/pipeline`,
+  `maxSurge 1, maxUnavailable 0`, labels `flow.ankka.cloud/pipeline`,
   `/streamlet`, `app.kubernetes.io/managed-by: ankka-flow`, `app.kubernetes.io/name:
   <pipeline>-<streamlet>`; pod template annotation
-  `flow.ankka.thinkmorestupidless.com/config-hash: <sha256 of the Secret's data>` so a config
+  `flow.ankka.cloud/config-hash: <sha256 of the Secret's data>` so a config
   change rolls and nothing else does (FR-024a); annotations `prometheus.io/scrape`, `prometheus.io/port`.
   Two containers:
 
@@ -185,7 +185,7 @@ within one reconcile:
 ## Events
 
 `events.k8s.io/v1`, `regarding` the `AnkkaFlow`, `reportingController
-flow.ankka.thinkmorestupidless.com/operator`, `reportingInstance` the operator's pod name.
+flow.ankka.cloud/operator`, `reportingInstance` the operator's pod name.
 
 | reason | type | when |
 |---|---|---|

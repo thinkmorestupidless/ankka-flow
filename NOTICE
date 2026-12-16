@@ -11,24 +11,24 @@ Licensed under the Apache License, Version 2.0.
 
 Each derived file keeps Lightbend's copyright header. The derived files are:
 
-blueprint/src/main/scala/com/thinkmorestupidless/ankka/flow/blueprint/Blueprint.scala
-blueprint/src/main/scala/com/thinkmorestupidless/ankka/flow/blueprint/BlueprintProblem.scala
-blueprint/src/main/scala/com/thinkmorestupidless/ankka/flow/blueprint/NameUtils.scala
-blueprint/src/main/scala/com/thinkmorestupidless/ankka/flow/blueprint/StreamletRef.scala
-blueprint/src/main/scala/com/thinkmorestupidless/ankka/flow/blueprint/Topic.scala
-blueprint/src/main/scala/com/thinkmorestupidless/ankka/flow/blueprint/VerifiedBlueprint.scala
-blueprint/src/test/scala/com/thinkmorestupidless/ankka/flow/blueprint/BlueprintParserSuite.scala
-blueprint/src/test/scala/com/thinkmorestupidless/ankka/flow/blueprint/BlueprintSuite.scala
-blueprint/src/test/scala/com/thinkmorestupidless/ankka/flow/blueprint/JsonContractSuite.scala
-blueprint/src/test/scala/com/thinkmorestupidless/ankka/flow/blueprint/UnmanagedTopicSuite.scala
-cli/src/main/scala/com/thinkmorestupidless/ankka/flow/cli/ResetGuards.scala
-cli/src/test/scala/com/thinkmorestupidless/ankka/flow/cli/CliResetSuite.scala
-crd/src/main/scala/com/thinkmorestupidless/ankka/flow/crd/ResetRequest.scala
-crd/src/test/scala/com/thinkmorestupidless/ankka/flow/crd/ResetRequestSuite.scala
-operator/src/main/scala/com/thinkmorestupidless/ankka/flow/operator/ConsumerGroupReset.scala
-operator/src/main/scala/com/thinkmorestupidless/ankka/flow/operator/TopicResolution.scala
-operator/src/test/scala/com/thinkmorestupidless/ankka/flow/operator/ConsumerGroupResetSuite.scala
-operator/src/test/scala/com/thinkmorestupidless/ankka/flow/operator/TopicResolutionSuite.scala
-sdks/pekko-streams/src/main/scala/com/thinkmorestupidless/ankka/flow/pekko/CommitAfterWrite.scala
-sdks/pekko-streams/src/test/scala/com/thinkmorestupidless/ankka/flow/pekko/RecordKafkaSuite.scala
-sdks/pekko-streams/src/test/scala/com/thinkmorestupidless/ankka/flow/pekko/SinkCommittingAfterKafkaSuite.scala
+blueprint/src/main/scala/ankka/flow/blueprint/Blueprint.scala
+blueprint/src/main/scala/ankka/flow/blueprint/BlueprintProblem.scala
+blueprint/src/main/scala/ankka/flow/blueprint/NameUtils.scala
+blueprint/src/main/scala/ankka/flow/blueprint/StreamletRef.scala
+blueprint/src/main/scala/ankka/flow/blueprint/Topic.scala
+blueprint/src/main/scala/ankka/flow/blueprint/VerifiedBlueprint.scala
+blueprint/src/test/scala/ankka/flow/blueprint/BlueprintParserSuite.scala
+blueprint/src/test/scala/ankka/flow/blueprint/BlueprintSuite.scala
+blueprint/src/test/scala/ankka/flow/blueprint/JsonContractSuite.scala
+blueprint/src/test/scala/ankka/flow/blueprint/UnmanagedTopicSuite.scala
+cli/src/main/scala/ankka/flow/cli/ResetGuards.scala
+cli/src/test/scala/ankka/flow/cli/CliResetSuite.scala
+crd/src/main/scala/ankka/flow/crd/ResetRequest.scala
+crd/src/test/scala/ankka/flow/crd/ResetRequestSuite.scala
+operator/src/main/scala/ankka/flow/operator/ConsumerGroupReset.scala
+operator/src/main/scala/ankka/flow/operator/TopicResolution.scala
+operator/src/test/scala/ankka/flow/operator/ConsumerGroupResetSuite.scala
+operator/src/test/scala/ankka/flow/operator/TopicResolutionSuite.scala
+sdks/pekko-streams/src/main/scala/ankka/flow/pekko/CommitAfterWrite.scala
+sdks/pekko-streams/src/test/scala/ankka/flow/pekko/RecordKafkaSuite.scala
+sdks/pekko-streams/src/test/scala/ankka/flow/pekko/SinkCommittingAfterKafkaSuite.scala

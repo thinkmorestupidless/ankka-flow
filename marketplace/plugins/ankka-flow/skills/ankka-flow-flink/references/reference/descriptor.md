@@ -114,6 +114,6 @@ at once:
 
 ## Fixtures
 
-[`descriptor/fixtures/descriptors`](https://github.com/thinkmorestupidless/ankka-flow/blob/main/descriptor/fixtures/descriptors)
+[`descriptor/fixtures/descriptors`](https://github.com/ankka-cloud/ankka-flow/blob/main/descriptor/fixtures/descriptors)
 holds the exact bytes each declaration in `descriptor/fixtures/declarations` must produce. Every
 SDK's tests write each declaration and compare the bytes.

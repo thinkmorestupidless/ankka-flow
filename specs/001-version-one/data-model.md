@@ -75,7 +75,7 @@ descriptor to verify against), embedded by the CLI into the resource, mounted by
 the sidecar, compared by the sidecar with the discovered `Spec`. Identity: `streamlet.name`,
 unique within a `--descriptors` directory.
 
-## Blueprint (`blueprint/`, package `com.thinkmorestupidless.ankka.flow.blueprint`)
+## Blueprint (`blueprint/`, package `ankka.flow.blueprint`)
 
 Carried from `cloudflow-blueprint` with the changes in research R6.
 
@@ -103,10 +103,10 @@ at most one topic's `producers`; producers and consumers on one topic share `for
 `flow.streamlets.<name>.replicas: Int` and `.config.<key>: value` typed by the descriptor's
 parameter. Unknown ids and keys are problems.
 
-## Resource (`crd/`, package `com.thinkmorestupidless.ankka.flow.crd`)
+## Resource (`crd/`, package `ankka.flow.crd`)
 
 fabric8 `CustomResource[AnkkaFlowSpec, AnkkaFlowStatus]`, group
-`flow.ankka.thinkmorestupidless.com`, `v1alpha1`, kind `AnkkaFlow`, plural `ankkaflows`, short
+`flow.ankka.cloud`, `v1alpha1`, kind `AnkkaFlow`, plural `ankkaflows`, short
 `aflow`, namespaced, status subresource. Jackson case classes, `NON_ABSENT`.
 
 | type | fields |
@@ -119,7 +119,7 @@ fabric8 `CustomResource[AnkkaFlowSpec, AnkkaFlowStatus]`, group
 | `StreamletStatus` | `name`, `desired: Int`, `ready: Int`, `detail` |
 | `TopicStatus` | `id`, `exists: Boolean`, `detail` |
 
-Annotations on the resource: `flow.ankka.thinkmorestupidless.com/reset-offsets` =
+Annotations on the resource: `flow.ankka.cloud/reset-offsets` =
 `ResetRequest{id: String, streamlets: List[String]}` as JSON; `…/reset-offsets-done` = the id
 last completed. `pending = request.exists(r => !done.contains(r.id))`.
 
@@ -136,7 +136,7 @@ last completed. `pending = request.exists(r => !done.contains(r.id))`.
 streamlet `ready < desired` after a rollout has settled, or an unmanaged topic is missing.
 `Pending` while a rollout is in progress. `Failed` iff `render` returned problems.
 
-## Operator (`operator/`, package `com.thinkmorestupidless.ankka.flow.operator`)
+## Operator (`operator/`, package `ankka.flow.operator`)
 
 | type | role |
 |---|---|
@@ -150,7 +150,7 @@ streamlet `ready < desired` after a rollout has settled, or an unmanaged topic i
 | `ResetTarget(streamlet, inlet, groupId, topic: ResolvedTopic)` | carried from Cloudflow's `Target` |
 | `Executor` | `execute(Action)`, `observe(PipelineRef): Observed`; `Fabric8Executor` + `KafkaExecutor` (Admin cache keyed by bootstrap + connection config) |
 
-## Sidecar (`sidecar/`, package `com.thinkmorestupidless.ankka.flow.sidecar`)
+## Sidecar (`sidecar/`, package `ankka.flow.sidecar`)
 
 | type | role |
 |---|---|
@@ -170,7 +170,7 @@ streamlet `ready < desired` after a rollout has settled, or an unmanaged topic i
 | `Stalls` | per (inlet, partition) oldest uncommitted batch time; MBeans; the one-shot warning |
 | `EventSink` | `KubernetesEventSink` (raw API call) or `LogEventSink` |
 
-## CLI (`cli/`, package `com.thinkmorestupidless.ankka.flow.cli`)
+## CLI (`cli/`, package `ankka.flow.cli`)
 
 | type | role |
 |---|---|

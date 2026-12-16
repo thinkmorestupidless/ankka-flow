@@ -38,6 +38,8 @@ jobs:
       # change runs nothing, and a pattern that matches no file can never fire. Both would pass
       # silently, so this refuses both before the map is used.
       - run: python3 .github/ci-coverage.py
+      # What a release publishes its libraries with, against a local repository and server.
+      - run: python3 .github/test-maven-repository.py
       # On a pull request the action lists the changed files through the API against the base
       # branch; on a manual run there is no diff and every output is true.
       - uses: dorny/paths-filter@v4
@@ -106,6 +108,10 @@ jobs:
               - '.github/workflows/release.yml'
               - '.github/workflows/cluster.yml'
               - '.github/cluster-sampler.py'
+              - '.github/central-upload.sh'
+              - '.github/maven-publish.sh'   # release.yml's; `changes` runs the test of these two
+              - '.github/maven-repository.py'
+              - '.github/test-maven-repository.py'
               # The formula's template, written by the release's `homebrew` job.
               - 'homebrew/**'
               # Records, not inputs: spec-kit's own files and skills, notes, licence and notice.

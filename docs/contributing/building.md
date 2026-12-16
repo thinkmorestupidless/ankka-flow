@@ -136,7 +136,7 @@ The test JVM has to be the GraalVM, which is what `-java-home` arranges. The age
 what the suite itself reached: the test framework, sbt's test runner, logback and fabric8's mock
 server, the test resources, and the `.tasty` files jackson-module-scala looks for beside fabric8's
 Java classes and never finds. Prune those before copying the file into
-`cli/src/main/resources/META-INF/native-image/com.thinkmorestupidless/ankka-flow-cli/`; the `README.md`
+`cli/src/main/resources/META-INF/native-image/cloud.ankka/ankka-flow-cli/`; the `README.md`
 beside it says what to drop, and lists the entries that were added by hand, each with the case that
 needed it.
 

@@ -108,7 +108,7 @@ The acceptance scenarios live in `features/sdk/*.feature`; the spec names them.
 project/Dependencies.scala                  # V.scalaLts; slf4jApi, slf4jSimple
 build.sbt                                   # publish metadata; protocol on LTS; sdk; cartRouterScala; sidecar test dep; aliases; skips
 sdks/scala/
-├── src/main/scala/com/thinkmorestupidless/ankka/flow/sdk/
+├── src/main/scala/ankka/flow/sdk/
 │   ├── Streamlet.scala                     # the base class, registration, runBatch, UndeclaredOutlet
 │   ├── Ports.scala                         # JsonInlet, JsonOutlet, GraphDeltaOutlet, emit
 │   ├── Parameters.scala                    # Parameter, the six factories, Config, HOCON duration and size parsing

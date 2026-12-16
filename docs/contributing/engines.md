@@ -12,8 +12,8 @@ Pekko Streams and Apache Flink, and what is shared between them is small: the de
 what a streamlet declares, the blueprint that wires streamlets over topics, the settings file each
 streamlet is given, and the `AnkkaFlow` resource. An engine is added in three places: an id in the
 descriptor, an SDK whose descriptors equal the fixtures' bytes, and a rendering in the operator. The
-[Pekko Streams SDK](https://github.com/thinkmorestupidless/ankka-flow/tree/main/sdks/pekko-streams)
-and the [Flink SDK](https://github.com/thinkmorestupidless/ankka-flow/tree/main/sdks/flink) are the
+[Pekko Streams SDK](https://github.com/ankka-cloud/ankka-flow/tree/main/sdks/pekko-streams)
+and the [Flink SDK](https://github.com/ankka-cloud/ankka-flow/tree/main/sdks/flink) are the
 worked examples, one in Scala and one in Java.
 
 ## An engine id in the descriptor

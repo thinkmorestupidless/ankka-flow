@@ -3,8 +3,8 @@ package cart.counter;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 // docs:start counter-test
-import com.thinkmorestupidless.ankka.flow.flink.Record;
-import com.thinkmorestupidless.ankka.flow.flink.testkit.FlinkHarness;
+import ankka.flow.flink.Record;
+import ankka.flow.flink.testkit.FlinkHarness;
 import java.util.Comparator;
 import java.util.List;
 import org.junit.jupiter.api.Test;

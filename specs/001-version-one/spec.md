@@ -457,7 +457,7 @@ the plan.
   first"; a timer made every record of a quiet stream wait, which SC-008's latency floor forbids.)
 - **At-least-once only.** No transactional or exactly-once delivery; process logic must be
   idempotent, as ankka consumers must be.
-- **The CRD has its own group**: `flow.ankka.thinkmorestupidless.com` (under ankka's real domain,
+- **The CRD has its own group**: `flow.ankka.cloud` (under ankka's real domain,
   decided in the plan; `flow.ankka.dev` was the earlier proposal), kind `AnkkaFlow`, plural
   `ankkaflows`, short name `aflow`, and no compatibility with Cloudflow's
   `cloudflow.lightbend.com` resources.

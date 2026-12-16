@@ -84,12 +84,13 @@ Four skills are curated under `tools/docs/skill/`, one `SKILL.md` each, and rend
 the ankka marketplace publishes as `ankka-flow`: on every tag, the release workflow clones the
 marketplace repository, replaces `plugins/ankka-flow/` and ankka-flow's entry in its manifest, and
 pushes, leaving every other project's plugin as it found it. It needs a `MARKETPLACE_REPO_TOKEN`
-secret with write access to `thinkmorestupidless/ankka-marketplace`.
+secret with write access to `ankka-cloud/ankka-marketplace`.
 
 ## The site
 
 The `ci` workflow's `docs` job checks and builds the site on every pull request that touches the
-documentation. A release publishes it to GitHub Pages once its libraries reach Maven Central, so the
+documentation. A release publishes it to GitHub Pages once its libraries are served from
+`maven.ankka.cloud`, so the
 site always describes the newest release, at `flow.ankka.cloud`: a custom domain set in the
 repository's Pages settings, with a DNS CNAME to the GitHub Pages host. Pages is enabled once, with "GitHub Actions" as
 its source.

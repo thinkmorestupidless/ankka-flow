@@ -225,20 +225,20 @@ input record larger than 4 MiB minus 64 KiB of framing fails the stream naming i
 partition and offset (spec edge case); the sidecar checks this before batching so the batch is
 never sent. A record larger than `max-bytes` but under the limit goes as a batch of one.
 
-## R11 — The resource: `AnkkaFlow` in `flow.ankka.thinkmorestupidless.com/v1alpha1`
+## R11 — The resource: `AnkkaFlow` in `flow.ankka.cloud/v1alpha1`
 
-**Verified in ankka.** The CRD is a fabric8-annotated class (`@Group("ankka.thinkmorestupidless.com")
+**Verified in ankka.** The CRD is a fabric8-annotated class (`@Group("ankka.cloud")
 @Version("v1alpha1") @Kind("AnkkaService") @Plural @ShortNames`), spec and status are case
 classes with Jackson annotations, `AnkkaSerialization` is a Jackson mapper with
 `DefaultScalaModule` and `FAIL_ON_UNKNOWN_PROPERTIES=false`, the YAML is hand-written in
 `kustomization/components/crd/` with `subresources.status` and printer columns, symlinked into the
 module's resources, and `CrdSchemaSuite` checks every case-class field is in the YAML schema. The
-label domain is `ankka.thinkmorestupidless.com/`, not `ankka.dev`.
+label domain is `ankka.cloud/`, not `ankka.dev`.
 
-**Decision**: `AnkkaFlow`, group `flow.ankka.thinkmorestupidless.com`, `v1alpha1`, plural
+**Decision**: `AnkkaFlow`, group `flow.ankka.cloud`, `v1alpha1`, plural
 `ankkaflows`, short name `aflow`, namespaced, status subresource. The spec's assumption named
 `flow.ankka.dev` as a proposal; ankka's real domain wins and the spec is amended. Labels
-`flow.ankka.thinkmorestupidless.com/{pipeline,streamlet,generation}` and
+`flow.ankka.cloud/{pipeline,streamlet,generation}` and
 `app.kubernetes.io/managed-by: ankka-flow`. The descriptor is embedded as a `JsonNode`
 (`x-kubernetes-preserve-unknown-fields`) holding the canonical descriptor object, so `kubectl get
 -o yaml` shows it and the operator parses it with `DescriptorJson` (R5). Full shape in
@@ -291,10 +291,10 @@ needs Kafka.
 `SetStatus`. `Fabric8Executor` executes Kubernetes actions; a `KafkaExecutor` executes topic and
 reset actions with a cached `Admin` per bootstrap-and-config (Cloudflow's `KafkaAdmins`). Events
 are `events.k8s.io/v1` with `regarding` the `AnkkaFlow`, `reportingController
-flow.ankka.thinkmorestupidless.com/operator`; reasons in `contracts/resource-and-operator.md`.
+flow.ankka.cloud/operator`; reasons in `contracts/resource-and-operator.md`.
 A managed topic that exists is described, and a partition-count or replication difference is a
 `Warning` event `TopicDiffers` (new; Cloudflow only logged "exists already"). Reset: annotation
-`flow.ankka.thinkmorestupidless.com/reset-offsets` holds `{"id","streamlets"}`, the done marker
+`flow.ankka.cloud/reset-offsets` holds `{"id","streamlets"}`, the done marker
 `…/reset-offsets-done` holds the id; the reconciler acts once per new id, refuses with an event
 if any target's `replicas != 0` or pods remain, runs `toEarliest` per inlet group over the
 streamlet's own resolved connection, records `ResetOffsets` or `ResetOffsetsFailed` per group,

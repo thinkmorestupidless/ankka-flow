@@ -15,7 +15,7 @@ conditions, the events on the `AnkkaFlow`, then the streamlet's logs. Each is de
 kubectl -n shop get aflow carts -o wide
 kubectl -n shop get aflow carts -o jsonpath='{.status.conditions}' | jq .
 kubectl -n shop get events --field-selector involvedObject.kind=AnkkaFlow
-kubectl -n shop logs -l flow.ankka.thinkmorestupidless.com/streamlet=cleaner
+kubectl -n shop logs -l flow.ankka.cloud/streamlet=cleaner
 ```
 
 ## `flow verify` or `flow generate` refuses

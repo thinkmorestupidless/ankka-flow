@@ -18,13 +18,14 @@ pages:
 
 # Writing a Flink streamlet
 
-A Flink streamlet is a Java class extending `com.thinkmorestupidless.ankka.flow.flink.FlinkStreamlet`.
+A Flink streamlet is a Java class extending `ankka.flow.flink.FlinkStreamlet`.
 It declares its inlets, outlets and parameters as fields built with the base class's factories and
 implements `build(FlinkContext ctx)`, which reads its inlets as Flink `DataStream`s, transforms them
 with Flink's own API, and writes the results to its outlets. The platform runs it as a Flink job in a
 `FlinkDeployment`, checkpoints its state to the installation's state store, and connects every port
 to its topic from the settings it is deployed with. The SDK is
-`com.thinkmorestupidless:ankka-flow-flink`, the harness `com.thinkmorestupidless:ankka-flow-flink-testkit`;
+`cloud.ankka:ankka-flow-flink`, the harness `cloud.ankka:ankka-flow-flink-testkit`,
+both from `https://maven.ankka.cloud`;
 plain Java libraries for Java 17 or later, written against Flink 2.2.
 
 ## Rules

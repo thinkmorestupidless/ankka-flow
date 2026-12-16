@@ -64,7 +64,7 @@ metadata:
   name: kafka-cluster-default
   namespace: ankka-flow
   labels:
-    flow.ankka.thinkmorestupidless.com/kafka-cluster: default
+    flow.ankka.cloud/kafka-cluster: default
 stringData:
   bootstrap.servers: kafka.kafka.svc:9092
   partitions: "3"

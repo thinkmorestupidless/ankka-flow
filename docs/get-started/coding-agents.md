@@ -17,7 +17,7 @@ pipeline next to an ankka service can hold both.
 In Claude Code, add the marketplace once and install the plugin:
 
 ```text
-/plugin marketplace add thinkmorestupidless/ankka-marketplace
+/plugin marketplace add ankka-cloud/ankka-marketplace
 /plugin install ankka-flow@ankka
 ```
 

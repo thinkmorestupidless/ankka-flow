@@ -8,7 +8,7 @@ related: [build/pekko-streams-streamlet.md, build/flink-streamlet.md, build/test
 # Your first streamlet
 
 The sample in
-[`samples/cart-pipeline`](https://github.com/thinkmorestupidless/ankka-flow/tree/main/samples/cart-pipeline)
+[`samples/cart-pipeline`](https://github.com/ankka-cloud/ankka-flow/tree/main/samples/cart-pipeline)
 is a pipeline of two streamlets, one for each engine. This tutorial tests them, verifies their
 blueprint, and runs both on a laptop against Kafka in a container, with no cluster.
 

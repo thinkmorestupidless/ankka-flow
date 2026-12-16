@@ -6,7 +6,7 @@ metadata:
   name: kafka-cluster-shop
   namespace: ankka-flow
   labels:
-    flow.ankka.thinkmorestupidless.com/kafka-cluster: shop
+    flow.ankka.cloud/kafka-cluster: shop
 stringData:
   bootstrap.servers: kafka.kafka.svc:9092
   connection-config: |

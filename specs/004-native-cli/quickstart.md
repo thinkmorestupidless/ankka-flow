@@ -44,8 +44,8 @@ binaries and the formula; the images, the SDK and the plugin are never published
 
 1. `release-page` creates the release; four `cli-native` legs attach four archives and checksums;
    `homebrew` commits `Formula/ankka-flow.rb` to the tap and `Formula/ankka.rb` is untouched.
-2. On a Mac with no JVM: `brew install thinkmorestupidless/tap/ankka-flow`, `flow version` prints
-   the tag's version (SC-001). `brew install thinkmorestupidless/tap/ankka` beside it; both work.
+2. On a Mac with no JVM: `brew install ankka-cloud/tap/ankka-flow`, `flow version` prints
+   the tag's version (SC-001). `brew install ankka-cloud/tap/ankka` beside it; both work.
 3. Download `ankka-flow-cli-<version>-macos-arm64.tar.gz` and its checksum; `shasum -a 256 -c`;
    unpack; `./flow version`.
 4. Break one platform on a branch (a bad flag in `native-image.properties` under a platform
@@ -60,7 +60,7 @@ binaries and the formula; the images, the SDK and the plugin are never published
 - [X] `-Dflow.cli.binary` and `-Dflow.cli.agent` are in `forwardedTestSwitches`
 - [X] the reachability configuration is pruned to what `flow` uses and says where it came from
 - [X] `images`, `sdk-python` and `marketplace` do not depend on the new jobs
-- [X] the `homebrew` job never force-pushes, and ankka's no longer does (thinkmorestupidless/ankka#79,
+- [X] the `homebrew` job never force-pushes, and ankka's no longer does (ankka-cloud/ankka#79,
       to be merged before the first release)
 - [X] `homebrew/Formula/ankka-flow.rb` has `0.0.0` in each url, no `version` line, and four zeroed checksums with their
       platform comments

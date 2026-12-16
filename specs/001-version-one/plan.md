@@ -54,7 +54,7 @@ Python. A mutation alias proves SC-006. (quickstart.md, tiers 1–5)
 **Target Platform**: Kubernetes (kind for development, any cluster with a Kafka reachable from it)
 for the operator and pods; Docker Compose on macOS and Linux for the laptop loop; the SDK targets
 CPython 3.12 on Linux and macOS. Images are `eclipse-temurin:21-jre` based, published to
-`ghcr.io/thinkmorestupidless/ankka-flow-{sidecar,operator}`.
+`ghcr.io/ankka-cloud/ankka-flow-{sidecar,operator}`.
 
 **Project Type**: one sbt build with six projects (`protocol`, `blueprint`, `crd`, `sidecar`,
 `operator`, `cli`) of which two are applications with images; one Python project outside sbt
@@ -145,7 +145,7 @@ protocol/                                    # sbt project ankka-flow-protocol; 
 ├── README.md, DESCRIPTOR.md
 ├── fixtures/{descriptors,declarations,conversations}/
 ├── src/main/protobuf/ankka/flow/v1/{payload,discovery,streamlet}.proto
-├── src/main/scala/com/thinkmorestupidless/ankka/flow/protocol/
+├── src/main/scala/ankka/flow/protocol/
 │   ├── DescriptorJson.scala                 # canonical JSON read/write for Spec (R5)
 │   ├── DescriptorValidation.scala           # the rules in contracts/descriptor.md → Vector[Problem]
 │   ├── Fingerprint.scala                    # Base64(SHA-256(name)) — carried from cloudflow-json (R4)
@@ -153,7 +153,7 @@ protocol/                                    # sbt project ankka-flow-protocol; 
 └── src/test/scala/.../protocol/{DescriptorJsonSuite, FingerprintSuite, ProtocolVersionSuite}.scala
 
 blueprint/                                   # ankka-flow-blueprint; carried from cloudflow-blueprint (R6)
-├── src/main/scala/com/thinkmorestupidless/ankka/flow/blueprint/
+├── src/main/scala/ankka/flow/blueprint/
 │   ├── Blueprint.scala, Topic.scala, StreamletRef.scala, VerifiedBlueprint.scala, BlueprintProblem.scala   # carried, Lightbend headers
 │   ├── TopicSettings.scala                  # partitions, replicas, configs, BatchSettings
 │   └── Overrides.scala                      # --conf parsing and merge
@@ -164,12 +164,12 @@ blueprint/                                   # ankka-flow-blueprint; carried fro
     └── OverridesSuite.scala
 
 crd/                                         # ankka-flow-crd
-├── src/main/scala/com/thinkmorestupidless/ankka/flow/crd/{AnkkaFlow, AnkkaFlowDefinition, ResetRequest}.scala   # ResetRequest carried from cloudflow-crd
+├── src/main/scala/ankka/flow/crd/{AnkkaFlow, AnkkaFlowDefinition, ResetRequest}.scala   # ResetRequest carried from cloudflow-crd
 ├── src/main/resources/ankka-flow/crd/ankkaflow.yaml   → symlink to kustomization/components/crd/ankkaflow.yaml
 └── src/test/scala/.../crd/{CrdSchemaSuite, ResetRequestSuite}.scala
 
 sidecar/                                     # ankka-flow-sidecar: an application and an image
-├── src/main/scala/com/thinkmorestupidless/ankka/flow/sidecar/
+├── src/main/scala/ankka/flow/sidecar/
 │   ├── Main.scala, Settings.scala, StreamletConfig.scala, Descriptor.scala
 │   ├── Discovery.scala                      # dial, compare, validate, ReportError
 │   ├── Conversation.scala                   # one Run stream; correlation, buffering, violations
@@ -188,7 +188,7 @@ sidecar/                                     # ankka-flow-sidecar: an applicatio
     └── conformance/{ConformanceSuite, ConformanceTarget, ConformanceReference}.scala
 
 operator/                                    # ankka-flow-operator: an application and an image
-├── src/main/scala/com/thinkmorestupidless/ankka/flow/operator/
+├── src/main/scala/ankka/flow/operator/
 │   ├── Main.scala, Settings.scala, Operator.scala, WorkQueue.scala, PipelineReconciler.scala
 │   ├── Rendering.scala, Action.scala, Executor.scala, Fabric8Executor.scala, KafkaExecutor.scala
 │   ├── TopicResolution.scala                # cluster secret precedence; carried TopicActions logic (R12, R13)
@@ -202,7 +202,7 @@ operator/                                    # ankka-flow-operator: an applicati
     ├── ClusterImages.scala, FlowClusterSuite.scala   # k3s
 
 cli/                                         # ankka-flow-cli; `flow`
-├── src/main/scala/com/thinkmorestupidless/ankka/flow/cli/{Main, Verify, Generate, Reset, Version, Descriptors, Images, ResourceWriter, ResetGuards}.scala
+├── src/main/scala/ankka/flow/cli/{Main, Verify, Generate, Reset, Version, Descriptors, Images, ResourceWriter, ResetGuards}.scala
 └── src/test/scala/.../cli/{VerifySuite, GenerateSuite, CliResetSuite}.scala + src/test/resources/blueprints/
 
 sdks/python/                                 # contracts/python-sdk.md

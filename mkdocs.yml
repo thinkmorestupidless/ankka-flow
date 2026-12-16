@@ -6,8 +6,8 @@
 site_name: ankka-flow
 site_description: Streaming pipelines beside ankka — streamlets written against Pekko Streams or Apache Flink, wired by a blueprint over Kafka topics whose contracts are checked before anything runs.
 site_url: https://flow.ankka.cloud/
-repo_url: https://github.com/thinkmorestupidless/ankka-flow
-repo_name: thinkmorestupidless/ankka-flow
+repo_url: https://github.com/ankka-cloud/ankka-flow
+repo_name: ankka-cloud/ankka-flow
 edit_uri: edit/main/docs/
 docs_dir: docs
 site_dir: target/docs-site
@@ -67,6 +67,8 @@ extra:
   # What ankka's docs tool needs to know about this repository. The tool is ankka's; the rules are on
   # docs/contributing/documentation.md.
   docs:
+    # The documentation job is one of `ci.yml`'s and `release.yml`'s, not the tool's own workflow.
+    kept: {job: false}
     facets:
       languages: [scala, java]
     # Every sample is shown in each language its page names, or says why not, and each tab's code is

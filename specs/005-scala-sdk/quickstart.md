@@ -19,7 +19,7 @@ does everything that depends on it.
 
 ```bash
 sbt 'sidecar/testOnly *ConformanceSuite'          # the in-process target is now the Scala SDK
-sbt 'sdk/runMain com.thinkmorestupidless.ankka.flow.sdk.conformance.ConformanceMain 9010' &
+sbt 'sdk/runMain ankka.flow.sdk.conformance.ConformanceMain 9010' &
 sbt 'sidecar/testOnly *ConformanceSuite' -Dflow.conformance.target=127.0.0.1:9010
 ```
 
@@ -56,7 +56,7 @@ registry. Before that, the local rehearsal:
 
 ```bash
 sbt -Dflow.release.local=/tmp/m2 publishSigned      # with a throwaway gpg key
-ls /tmp/m2/com/thinkmorestupidless/ankka-flow-sdk_3/
+ls /tmp/m2/cloud/ankka/ankka-flow-sdk_3/
 ```
 
 and a fresh project with `resolvers += "local-release" at "file:///tmp/m2"` compiling the router.

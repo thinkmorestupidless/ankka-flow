@@ -8,7 +8,7 @@ ankka-flow on Kubernetes is these pieces:
 | Piece | What it is |
 |---|---|
 | The Flink Kubernetes Operator | Apache Flink's own operator, which runs each Flink streamlet as a `FlinkDeployment`; needed only for pipelines with a Flink streamlet |
-| The `AnkkaFlow` custom resource definition | group `flow.ankka.thinkmorestupidless.com`, version `v1alpha1`, kind `AnkkaFlow`, short name `aflow`; one resource per pipeline |
+| The `AnkkaFlow` custom resource definition | group `flow.ankka.cloud`, version `v1alpha1`, kind `AnkkaFlow`, short name `aflow`; one resource per pipeline |
 | The operator | one Deployment, `ankka-flow-operator` in namespace `ankka-flow`, watching `AnkkaFlow` resources in every namespace |
 | Kafka cluster Secrets | `kafka-cluster-<name>` Secrets in the operator's namespace, saying how to reach each Kafka cluster; `default` is used by any topic that names no cluster and no brokers |
 | The Secret `flink-state` | in the operator's namespace: the state store every Flink streamlet checkpoints to |
@@ -81,7 +81,7 @@ behind by a reset stay until the store's own lifecycle rules remove them.
 ## The manifests
 
 The manifests are Kustomize components in
-[`kustomization/`](https://github.com/thinkmorestupidless/ankka-flow/tree/main/kustomization):
+[`kustomization/`](https://github.com/ankka-cloud/ankka-flow/tree/main/kustomization):
 
 | Path | Holds |
 |---|---|
@@ -119,12 +119,12 @@ it is established:
 
 ```bash
 kubectl apply --server-side -f kustomization/components/crd/ankkaflow.yaml
-kubectl wait --for=condition=Established crd/ankkaflows.flow.ankka.thinkmorestupidless.com --timeout=60s
+kubectl wait --for=condition=Established crd/ankkaflows.flow.ankka.cloud --timeout=60s
 ```
 
 Then install the operator, with its container's `image` set, in an overlay of your own, to a
-reference your cluster can pull, such as `ghcr.io/thinkmorestupidless/ankka-flow-operator:<version>`.
-A release publishes it to `ghcr.io/thinkmorestupidless` with the release's version as the tag.
+reference your cluster can pull, such as `ghcr.io/ankka-cloud/ankka-flow-operator:<version>`.
+A release publishes it to `ghcr.io/ankka-cloud` with the release's version as the tag.
 
 Finally, create in namespace `ankka-flow` a `kafka-cluster-default` Secret for your Kafka, one
 `kafka-cluster-<name>` Secret for every other cluster a pipeline names, and `flink-state`.

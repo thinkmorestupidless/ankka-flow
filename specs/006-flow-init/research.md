@@ -51,11 +51,11 @@ must not exist or be empty. An unknown language is refused by decline.
 
 ## R3. Versions
 
-**Decision**: the project depends on the SDK at the CLI's version: `"com.thinkmorestupidless" %%
+**Decision**: the project depends on the SDK at the CLI's version: `"cloud.ankka" %%
 "ankka-flow-sdk" % "{{flow_version}}"` and `ankka-flow=={{sdk_version}}` (equal at a release; between
 releases the Python pin is `0.0.0`, the version this repository's Python SDK has in its tree, because
 a dynver version is not a valid Python version); the compose file runs
-`ghcr.io/thinkmorestupidless/ankka-flow-sidecar:{{image_version}}`. The committed descriptor's SDK
+`ghcr.io/ankka-cloud/ankka-flow-sidecar:{{image_version}}`. The committed descriptor's SDK
 block says `{{sdk_version}}`, which equals what the published SDK of that version reports — its
 version at a release, `0.0.0` from any other build, the same rule the Scala SDK's build info and the
 Python SDK's tree follow. A `flow` built between releases names a version no registry holds; the
@@ -159,7 +159,7 @@ the index is built; the skills say `flow init` is how a project starts.
 - **V3**: the Python image built in the suite is rendered at the latest release (0.4.1), so its
   unchanged Dockerfile installs from PyPI; tests and the descriptor check run on the path SDK.
 - **The generated workflows pass actionlint.**
-- **The released sidecar image is public**: `docker pull ghcr.io/thinkmorestupidless/ankka-flow-sidecar:0.4.1`
+- **The released sidecar image is public**: `docker pull ghcr.io/ankka-cloud/ankka-flow-sidecar:0.4.1`
   succeeds logged out.
 - **The laptop loop, by hand, both languages**, with the released 0.4.1 sidecar and the current
   build's SDK: `k-1  {"greeting":"hello, ankka-flow","id":1}` (Scala) and

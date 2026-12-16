@@ -81,7 +81,7 @@ Scenarios: `features/cli/mcp.feature`, one in `features/cli/init.feature`.
 ### Source Code (repository root)
 
 ```text
-cli/src/main/scala/com/thinkmorestupidless/ankka/flow/cli/
+cli/src/main/scala/ankka/flow/cli/
 ├── mcp/McpServer.scala      # the protocol (ported)
 ├── mcp/Docs.scala           # pages, search, resources (ported)
 ├── mcp/ProjectFile.scala    # flow.toml

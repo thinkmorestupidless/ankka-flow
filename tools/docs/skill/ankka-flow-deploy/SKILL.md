@@ -32,7 +32,7 @@ runs, each with a Secret `flow-<pipeline>-<streamlet>` holding its `streamlet.pr
 
 ## Rules
 
-1. **`flow` is installed, not built.** `brew install thinkmorestupidless/tap/ankka-flow` (the tap
+1. **`flow` is installed, not built.** `brew install ankka-cloud/tap/ankka-flow` (the tap
    ankka's CLI ships through; the two coexist), or a release's
    `ankka-flow-cli-<version>-<platform>.tar.gz` for `macos-arm64`, `macos-x64`, `linux-arm64` or
    `linux-x64`, verified with `shasum -a 256 -c <archive>.sha256`; one native binary, no JVM.
@@ -42,7 +42,7 @@ runs, each with a Secret `flow-<pipeline>-<streamlet>` holding its `streamlet.pr
    without cert-manager), the CRD (`kubectl apply --server-side -f
    kustomization/components/crd/ankkaflow.yaml`, then wait for `Established`), the operator
    (`ankka-flow-operator` in namespace `ankka-flow`, image
-   `ghcr.io/thinkmorestupidless/ankka-flow-operator:<version>`), `kafka-cluster-<name>` Secrets, and
+   `ghcr.io/ankka-cloud/ankka-flow-operator:<version>`), `kafka-cluster-<name>` Secrets, and
    the Secret `flink-state`. ankka-flow's operator never installs or upgrades Flink's. On kind,
    `just up` installs all of it with MinIO as the state store and refuses any context but
    `kind-<cluster>`.
@@ -102,7 +102,7 @@ runs, each with a Secret `flow-<pipeline>-<streamlet>` holding its `streamlet.pr
     the phase (`Pending`, `Ready`, `Degraded`, `Failed`) and `DETAIL`; `.status.conditions` the
     conditions; `.status.streamlets[].inlets[]` each inlet's `topic`, `group` and `lag`; events with
     `--field-selector involvedObject.kind=AnkkaFlow` (and `kind=FlinkDeployment` for Flink's own);
-    logs by label `flow.ankka.thinkmorestupidless.com/streamlet=<name>` (container `streamlet`, or
+    logs by label `flow.ankka.cloud/streamlet=<name>` (container `streamlet`, or
     Flink's `flink-main-container`). Flink's web interface is
     `kubectl port-forward svc/flow-<pipeline>-<streamlet>-rest 8081`.
 14. **A laptop runs streamlets from `flow local`.** `flow local <blueprint> --descriptors <dir>

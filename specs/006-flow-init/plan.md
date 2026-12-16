@@ -80,7 +80,7 @@ The scenarios are in `features/cli/init.feature` and `features/cli/install-page.
 ### Source Code (repository root)
 
 ```text
-cli/src/main/scala/com/thinkmorestupidless/ankka/flow/cli/
+cli/src/main/scala/ankka/flow/cli/
 ├── Init.scala            # the request, its refusals, the tokens
 ├── Scaffold.scala        # reads the index, renders paths and contents, writes the project
 └── Main.scala            # the `init` subcommand

@@ -3,11 +3,11 @@
   "version": "0.0.0",
   "description": "The ankka-flow documentation as skills — designing pipelines of streamlets over Kafka, choosing an engine, writing and testing a Pekko Streams or Flink streamlet, reading and writing ankka topics, and deploying and operating pipelines on Kubernetes.",
   "author": {
-    "name": "thinkmorestupidless",
-    "url": "https://github.com/thinkmorestupidless/ankka-flow"
+    "name": "ankka",
+    "url": "https://github.com/ankka-cloud/ankka-flow"
   },
   "homepage": "https://flow.ankka.cloud/",
-  "repository": "https://github.com/thinkmorestupidless/ankka-marketplace",
+  "repository": "https://github.com/ankka-cloud/ankka-marketplace",
   "license": "Apache-2.0",
   "keywords": [
     "ankka",
